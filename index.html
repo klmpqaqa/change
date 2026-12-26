@@ -88,19 +88,21 @@
     padding: 12px 16px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-text { min-width: 0; }
   .brand-mark {
-    width: 34px; height: 34px; border-radius: 10px;
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
     background: linear-gradient(135deg, var(--primary), #123326);
     color: #F6F2EA; display: grid; place-items: center;
     font-family: var(--serif); font-size: 18px; font-weight: 700;
   }
-  .brand-title { font-family: var(--serif); font-size: 16px; font-weight: 700; line-height: 1.1; }
-  .brand-sub { font-size: 11px; color: var(--ink-soft); }
-  .top-actions { display: flex; align-items: center; gap: 7px; }
+  .brand-title { font-family: var(--serif); font-size: 15.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+  .brand-sub { font-size: 10.5px; color: var(--ink-soft); white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+  .brand-sub .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .pill {
-    padding: 5px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
-    background: var(--bg-subtle); border: 1px solid var(--border); color: var(--ink);
+    padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 600;
+    background: var(--bg-subtle); border: 1px solid var(--border); color: var(--ink); white-space: nowrap;
   }
   .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(221,169,75,0.3); }
   .pill.primary { background: var(--primary-soft); color: var(--primary); border-color: rgba(57,145,113,0.35); }
@@ -109,8 +111,10 @@
   .view { display: none; padding: 14px 16px 26px; animation: fadeIn 0.18s ease; }
   .view.active { display: block; }
   .view.speak-view.active {
-    display: flex; flex-direction: column;
-    height: calc(100vh - 134px); padding: 10px 14px 10px;
+    display: flex; flex-direction: column; min-height: 0;
+    height: calc(100vh - 132px);
+    height: calc(100dvh - 132px);
+    padding: 10px 14px 8px;
   }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -127,6 +131,16 @@
   .card-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--ink-muted); }
   .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
 
+  /* First-Run Start Card */
+  .start-card {
+    background: linear-gradient(150deg, var(--primary-soft), var(--bg-elevated));
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    padding: 15px 16px; margin-bottom: 13px;
+  }
+  .start-steps { margin: 8px 0 11px; padding-left: 18px; font-size: 12.5px; color: var(--ink-muted); }
+  .start-steps li { margin-bottom: 6px; line-height: 1.45; }
+  .start-steps b { color: var(--ink); }
+
   /* 24-Month Journey Strip */
   .journey-strip {
     background: linear-gradient(135deg, var(--primary-soft), var(--bg-elevated));
@@ -140,13 +154,21 @@
   .journey-meta { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
   .progress-bar { height: 7px; background: var(--bg-subtle); border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 99px; transition: width 0.25s ease; }
-  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
   .kpi {
     background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
-    padding: 8px 10px; text-align: center;
+    padding: 7px 4px; text-align: center; min-width: 0;
   }
-  .kpi .v { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--primary); }
-  .kpi .l { font-size: 10.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .v { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+  .kpi .l { font-size: 9.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  .lane-lock {
+    margin-top: 3px; font-size: 11.5px; line-height: 1.35; font-weight: 600;
+    color: var(--accent); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .qa-grid .btn { width: 100%; padding: 9px 8px; font-size: 12.5px; }
+  .row.export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; max-width: 260px; }
+  .export-row .btn, .export-row label.btn { width: 100%; }
 
   /* Never Miss Twice Banner */
   .recovery-banner {
@@ -243,7 +265,7 @@
   input[type="text"], input[type="password"], input[type="url"], input[type="number"], textarea, select {
     background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%;
   }
-  textarea { resize: vertical; min-height: 66px; }
+  textarea { resize: vertical; min-height: 66px; field-sizing: content; max-height: 340px; }
 
   /* Chat / Speak View */
   .messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding: 4px 2px 10px; }
@@ -273,15 +295,17 @@
   .src-tag { font-size: 10px; color: var(--ink-soft); font-weight: 600; display: block; margin-top: 2px; }
   .q-callout { margin-top: 8px; padding: 8px 10px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-family: var(--serif); font-style: italic; font-size: 13.5px; }
   .a-callout { margin-top: 6px; padding: 6px 10px; background: var(--primary-soft); border-radius: 8px; font-size: 12px; color: var(--primary); font-weight: 600; }
-  .msg-acts { display: flex; gap: 6px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border); }
-  .msg-act { font-size: 11.5px; color: var(--ink-soft); padding: 2px 7px; border-radius: 6px; }
+  .msg-acts { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); }
+  .msg-act { font-size: 11.5px; color: var(--ink-soft); padding: 4px 7px; border-radius: 7px; white-space: nowrap; }
+  .msg-act:hover, .msg-act:active { background: var(--bg-subtle); color: var(--ink); }
+  .msg-act.primary { color: var(--primary); }
 
   .quick-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
   .quick-scroll::-webkit-scrollbar { display: none; }
   .quick-chip { flex-shrink: 0; padding: 6px 11px; border-radius: 99px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 12px; color: var(--ink-muted); font-weight: 500; }
 
   .composer { display: flex; align-items: flex-end; gap: 8px; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 16px; padding: 8px 10px; }
-  .composer textarea { border: none; background: transparent; min-height: 38px; max-height: 110px; padding: 6px 4px; }
+  .composer textarea { border: none; background: transparent; min-height: 38px; max-height: 110px; padding: 6px 4px; resize: none; overflow-y: auto; }
   .icon-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
   .icon-btn.mic { background: var(--bg-subtle); border: 1px solid var(--border-strong); }
   .icon-btn.mic.listening { background: var(--danger); border-color: var(--danger); color: #fff; animation: orbPulse 1.2s infinite; }
@@ -295,9 +319,10 @@
 
   /* Grids & Lists */
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .hour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin-top: 10px; }
-  .hour-cell { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11.5px; background: var(--bg); }
-  .hour-cell b { display: block; }
+  .hour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; margin-top: 10px; }
+  .hour-cell { border: 1px solid var(--border); border-radius: 10px; padding: 7px 2px; text-align: center; font-size: 10px; background: var(--bg); line-height: 1.3; }
+  .hour-cell b { display: block; font-size: 12.5px; }
+  .hour-cell span { display: block; min-height: 12px; opacity: 0.85; }
   .hour-cell.invested { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
   .hour-cell.spent { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 
@@ -311,6 +336,12 @@
   .prio.D { background: var(--accent); color: #15120A; }
   .prio.E { background: var(--danger); }
 
+  .memory-details { margin-top: 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--bg); }
+  .memory-details summary { cursor: pointer; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .memory-details summary::-webkit-details-marker { display: none; }
+  .memory-details summary::after { content: 'Show'; font-size: 11px; color: var(--accent); }
+  .memory-details[open] summary::after { content: 'Hide'; }
+  .memory-details .code-box { margin: 0 10px 10px; border: 1px solid var(--border); }
   .code-box { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; max-height: 300px; overflow-y: auto; }
   .macro-row { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; margin-bottom: 8px; }
   .macro-url { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--accent); word-break: break-all; margin: 4px 0 7px; }
@@ -350,10 +381,11 @@
   }
 
   .toast {
-    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
-    background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 99px;
+    position: fixed; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 99px;
     font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 300;
-    white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    max-width: 90vw; line-height: 1.35; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -376,39 +408,58 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">M</div>
-      <div>
+      <div class="brand-text">
         <div class="brand-title">The Daily Mentor</div>
-        <div class="brand-sub" id="top-subtitle">Rohn &amp; Tracy · S10 Edition</div>
+        <div class="brand-sub"><span class="dot" aria-hidden="true"></span><span id="top-subtitle">Rohn &amp; Tracy · Phase 1</span></div>
       </div>
     </div>
     <div class="top-actions">
-      <span class="pill accent" id="top-phase-pill">Phase 1</span>
-      <button class="pill" id="voice-toggle" type="button">Voice ON</button>
+      <button class="pill" id="voice-toggle" type="button" aria-pressed="true">Voice on</button>
       <button class="pill" id="theme-toggle" type="button">Light</button>
     </div>
   </header>
 
   <!-- ==================== TAB 1: NOW (ZERO-FRICTION COMMAND CENTER) ==================== -->
   <section class="view active" id="view-now">
+    <!-- First-Run Orientation Card (dismissible) -->
+    <div class="start-card" id="start-card">
+      <div class="between" style="margin-bottom:2px;flex-wrap:nowrap;align-items:flex-start;">
+        <div style="flex:1;min-width:0;padding-right:4px;">
+          <div class="eyebrow">Start Here · Your Daily Loop</div>
+          <h3 class="card-title" style="margin:0;">Your day runs on three taps</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="start-dismiss" type="button" style="flex-shrink:0;">Dismiss</button>
+      </div>
+      <ol class="start-steps">
+        <li><b>Morning:</b> lock today's #1 Frog, then run the 25-minute sprint before calls, feeds, or building.</li>
+        <li><b>Every hour:</b> tap INVESTED or SPENT on the Now screen — that single habit is what the mentor learns from.</li>
+        <li><b>Evening:</b> run the Evening Audit so the day becomes a lesson instead of a memory.</li>
+      </ol>
+      <div class="row">
+        <button class="btn btn-primary btn-sm" id="start-interview" type="button">Run Day-1 Interview</button>
+        <button class="btn btn-outline btn-sm" id="start-talk" type="button">Talk to Mentor</button>
+      </div>
+    </div>
+
     <!-- 700-Day / $100,000 Mission & One-Lane Lock -->
     <div class="journey-strip">
       <div class="journey-row">
         <div class="journey-day" id="journey-day-label">Day 1 / 700 · $0 / $100K</div>
         <div class="journey-meta" id="journey-date-label"></div>
       </div>
-      <div class="small" id="lane-lock-label" style="margin-top:2px;color:var(--accent);font-weight:600;">Active Lane #1: Ontario Tire Relay · Gate: $1,500/mo × 3 mo before new projects</div>
+      <div class="lane-lock" id="lane-lock-label">Active Lane #1: Ontario Tire Relay · Gate: $1,500/mo × 3 mo before new projects</div>
       <div class="progress-bar"><div class="progress-fill" id="journey-bar" style="width:1%"></div></div>
       <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);">
         <div class="kpi"><div class="v" id="kpi-streak">0d</div><div class="l">Streak</div></div>
-        <div class="kpi"><div class="v" id="kpi-dials" style="color:var(--accent);">0</div><div class="l">Today Reps</div></div>
+        <div class="kpi"><div class="v" id="kpi-dials" style="color:var(--accent);">0</div><div class="l">Reps</div></div>
         <div class="kpi"><div class="v" id="kpi-cycle">0/30</div><div class="l">30-Day</div></div>
         <div class="kpi"><div class="v" id="kpi-ratio">—</div><div class="l">Invested</div></div>
       </div>
-      <div class="row mt-8" style="justify-content:space-between;">
+      <div class="qa-grid">
         <button class="btn btn-primary btn-sm" id="btn-add-dial" type="button">+1 Dial / Follow-Up</button>
         <button class="btn btn-accent btn-sm" id="btn-rev-45" type="button">+$45 (4-Tire)</button>
-        <button class="btn btn-outline btn-sm" id="btn-rev-22" type="button">+$22.50</button>
-        <button class="btn btn-ghost btn-sm" id="btn-rev-custom" type="button">+ Custom $</button>
+        <button class="btn btn-outline btn-sm" id="btn-rev-22" type="button">+$22.50 (2-Tire)</button>
+        <button class="btn btn-outline btn-sm" id="btn-rev-custom" type="button">+ Custom $</button>
       </div>
     </div>
 
@@ -427,21 +478,6 @@
         <button class="btn btn-primary btn-sm" id="drift-sprint-btn" type="button">Flip Day Now (25-Min Sprint)</button>
         <button class="btn btn-outline btn-sm" id="drift-speak-btn" type="button">Emergency Mentor Reset</button>
       </div>
-    </div>
-
-    <!-- Self-Adapting Model Telemetry Pill Strip -->
-    <div class="card" style="padding:12px 14px;">
-      <div class="between">
-        <div>
-          <div class="eyebrow" style="margin-bottom:2px;">Self-Adapting Rohn &amp; Tracy Brain</div>
-          <div style="font-size:12.5px;font-weight:600;" id="adapt-summary">Mode: Balanced · Rohn 50% / Tracy 50%</div>
-        </div>
-        <div class="row">
-          <span class="pill accent" id="touches-pill">0 / 14+ touches</span>
-          <span class="pill primary" id="adapt-mode-pill">0 learned</span>
-        </div>
-      </div>
-      <div class="small mt-8" id="adapt-hours-note">Log hours from S10 or Gear S3 so your mentor learns your Peak &amp; Drift hours automatically.</div>
     </div>
 
     <!-- Never-Miss-Twice Recovery Shield (auto-shown if yesterday was missed) -->
@@ -515,7 +551,7 @@
       <div class="between" style="margin-bottom:6px;">
         <div>
           <div class="eyebrow">Closed-Loop Accountability · Jim Rohn</div>
-          <h3 class="card-title" style="margin:0;">Promises I Made (<span id="promise-rate">—</span> kept)</h3>
+          <h3 class="card-title" style="margin:0;">My Promises <span id="promise-rate" style="font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--ink-soft);">· no rate yet</span></h3>
         </div>
         <span class="small" id="open-promise-count">0 open</span>
       </div>
@@ -568,6 +604,21 @@
       </div>
     </div>
 
+    <!-- Self-Adapting Model Telemetry (progress telemetry, below today's actions) -->
+    <div class="card" style="padding:12px 14px;">
+      <div class="between">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Self-Adapting Rohn &amp; Tracy Brain</div>
+          <div style="font-size:12.5px;font-weight:600;" id="adapt-summary">Mode: Balanced · Rohn 50% / Tracy 50%</div>
+        </div>
+        <div class="row">
+          <span class="pill accent" id="touches-pill">0 / 14+ touches</span>
+          <span class="pill primary" id="adapt-mode-pill">0 learned</span>
+        </div>
+      </div>
+      <div class="small mt-8" id="adapt-hours-note">Log hours from S10 or Gear S3 so your mentor learns your Peak &amp; Drift hours automatically.</div>
+    </div>
+
     <!-- Anti-Shiny-Object Firewall: 1-Tap Idea Parking Lot -->
     <div class="card">
       <div class="between" style="margin-bottom:6px;">
@@ -587,15 +638,15 @@
 
   <!-- ==================== TAB 2: SPEAK (CONVERSATION & ADVICE) ==================== -->
   <section class="view speak-view" id="view-speak">
-    <div class="between" style="margin-bottom:8px;">
-      <div class="persona-row" style="margin:0;">
+    <div class="between" style="margin-bottom:8px;flex-wrap:nowrap;">
+      <div class="persona-row" style="margin:0;min-width:0;max-width:60%;overflow-x:auto;scrollbar-width:none;">
         <button class="persona-btn active" data-persona="council" type="button">Council</button>
         <button class="persona-btn" data-persona="rohn" type="button">Rohn</button>
         <button class="persona-btn" data-persona="tracy" type="button">Tracy</button>
       </div>
       <div class="row">
-        <span class="pill primary" id="engine-status" title="Tap Journey → AI & Voice to enable full dynamic Live AI">Offline Playbook</span>
-        <button class="btn btn-ghost btn-sm" id="clear-chat-btn" type="button">New</button>
+        <span class="pill primary" id="engine-status" title="Offline playbook engine. Enable Live AI in Journey → AI &amp; Voice.">Offline</span>
+        <button class="btn btn-outline btn-sm" id="clear-chat-btn" type="button" title="Start a fresh session">New</button>
       </div>
     </div>
 
@@ -628,12 +679,12 @@
   <!-- ==================== TAB 3: JOURNEY (DEEP TOOLS + MACRODROID S10) ==================== -->
   <section class="view" id="view-journey">
     <div class="subtabs" id="j-tabs">
-      <button class="subtab active" data-jtab="hourly" type="button">Hourly &amp; Ledger</button>
+      <button class="subtab active" data-jtab="hourly" type="button">Hourly</button>
       <button class="subtab" data-jtab="phases" type="button">5 Phases</button>
-      <button class="subtab" data-jtab="plan" type="button">Frog, Goals &amp; 5 Pieces</button>
-      <button class="subtab" data-jtab="review" type="button">Weekly Review</button>
-      <button class="subtab" data-jtab="brain" type="button">Mentor Brain</button>
-      <button class="subtab" data-jtab="macrodroid" type="button">MacroDroid S10</button>
+      <button class="subtab" data-jtab="plan" type="button">Goals &amp; Frog</button>
+      <button class="subtab" data-jtab="review" type="button">Weekly</button>
+      <button class="subtab" data-jtab="brain" type="button">Brain</button>
+      <button class="subtab" data-jtab="macrodroid" type="button">MacroDroid</button>
       <button class="subtab" data-jtab="ai" type="button">AI &amp; Voice</button>
     </div>
 
@@ -648,6 +699,7 @@
           </div>
         </div>
         <div class="hour-grid" id="hour-grid"></div>
+        <div class="small mt-8">Tap any hour to cycle blank → INVESTED → SPENT → blank. Today only.</div>
       </div>
 
       <div class="grid-2">
@@ -655,7 +707,7 @@
           <h3 class="card-title">Morning Wake-Up (Tracy)</h3>
           <div class="field"><label for="m-trait">Character Trait</label><input type="text" id="m-trait" placeholder="e.g., Calm firmness"></div>
           <div class="field"><label for="m-frog">#1 Frog (Syncs to NOW)</label><input type="text" id="m-frog" placeholder="Hardest high-value task"></div>
-          <div class="field"><label for="m-three">Law of Three</label><textarea id="m-three" placeholder="1.\n2.\n3."></textarea></div>
+          <div class="field"><label for="m-three">Law of Three</label><textarea id="m-three" placeholder="1.&#10;2.&#10;3."></textarea></div>
           <button class="btn btn-primary btn-sm" id="save-morning-btn" type="button">Save Morning</button>
         </div>
         <div class="card">
@@ -780,20 +832,24 @@
       <div class="card">
         <div class="between" style="margin-bottom:10px;">
           <div><div class="eyebrow">Always-Growing Memory</div><h3 class="card-title">Export &amp; Sync (`human.md`)</h3></div>
-          <div class="row">
+          <div class="row export-row">
             <button class="btn btn-primary btn-sm" id="dl-human-btn" type="button">human.md</button>
             <button class="btn btn-outline btn-sm" id="dl-persona-btn" type="button">persona.md</button>
             <button class="btn btn-outline btn-sm" id="export-btn" type="button">JSON</button>
             <label class="btn btn-outline btn-sm" style="cursor:pointer;">Import<input type="file" id="import-input" accept=".json" style="display:none;"></label>
           </div>
         </div>
+        <div class="small" style="margin-bottom:10px;">human.md = your living memory · JSON = full backup including every chat message and ledger entry.</div>
         <div id="pattern-chips" style="margin-bottom:10px;"></div>
         <div class="row" style="flex-wrap:nowrap;margin-bottom:10px;">
           <input type="text" id="new-note-input" placeholder="Add mentor observation or character insight…">
           <button class="btn btn-primary btn-sm" id="add-note-btn" type="button">Log</button>
         </div>
         <div id="memory-notes-list"></div>
-        <div class="code-box mt-8" id="human-md-preview"></div>
+        <details class="memory-details">
+          <summary>Preview human.md memory file</summary>
+          <div class="code-box" id="human-md-preview"></div>
+        </details>
       </div>
 
       <div class="card">
@@ -1214,7 +1270,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
   // Theme
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
-    document.getElementById('theme-toggle').textContent = state.theme === 'dark' ? 'Light' : 'AMOLED';
+    document.getElementById('theme-toggle').textContent = state.theme === 'dark' ? 'Light' : 'Dark';
     document.querySelector('meta[name="theme-color"]').setAttribute('content', state.theme === 'dark' ? '#0A0E0C' : '#F6F2EA');
   }
   document.getElementById('theme-toggle').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
@@ -1356,7 +1412,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     document.getElementById('kpi-dials').textContent = String((state.dailyDials || {})[t] || 0);
     document.getElementById('kpi-cycle').textContent = `${state.phase3.dayCount}/30`;
     document.getElementById('kpi-ratio').textContent = hs.ratio !== null ? `${hs.ratio}%` : '—';
-    document.getElementById('top-phase-pill').textContent = `Phase ${state.memory.dominantPhase || 1}`;
+    document.getElementById('top-subtitle').textContent = `Rohn & Tracy · Phase ${state.memory.dominantPhase || 1}`;
     const isLate = (h >= 22 || h < 2) && !window._nightDismissed;
     document.getElementById('nightguard-banner').classList.toggle('hidden', !isLate);
     renderParkedIdeas();
@@ -1383,6 +1439,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     // Never Miss Twice banner: if user has past check-ins, missed yesterday, and hasn't checked in today
     const missedYesterday = state.checkInDays.length > 0 && !state.checkInDays.includes(isoOffset(-1)) && !state.checkInDays.includes(t);
     document.getElementById('recovery-banner').classList.toggle('hidden', !missedYesterday);
+    document.getElementById('start-card').classList.toggle('hidden', !!state.firstRunDismissed);
 
     // Current hour card
     document.getElementById('now-hour-title').textContent = `${hrLabel} Reality Check`;
@@ -1951,7 +2008,7 @@ ${notes}`;
         pl.addEventListener('click', () => { const prev = state.voiceReply; state.voiceReply = true; speakText(messageToSpeech(m)); state.voiceReply = prev; });
         const sv = document.createElement('button'); sv.type = 'button'; sv.className = 'msg-act'; sv.textContent = 'Save';
         sv.addEventListener('click', () => { state.journal.unshift({ id: uid(), type: 'insight', date: todayISO(), title: `Advice (Phase ${m.phase || 1})`, body: messageToSpeech(m) }); saveState(); showToast('Saved to Ledger'); });
-        const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'msg-act'; lk.textContent = 'Lock Promise';
+        const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'msg-act'; lk.textContent = 'Promise'; lk.title = 'Lock this as a promise on the Now screen';
         lk.addEventListener('click', () => {
           const pText = (m.question || m.action || (m.parts && m.parts[0] ? m.parts[0].text : '')).slice(0, 110);
           state.commitments.unshift({ id: uid(), text: pText, date: todayISO(), status: 'open' });
@@ -2011,7 +2068,7 @@ ${notes}`;
       const v = logs[String(h)] || '';
       const cell = document.createElement('button'); cell.type = 'button'; cell.className = `hour-cell${v ? ' ' + v : ''}`;
       const b = document.createElement('b'); b.textContent = `${h === 0 ? 12 : h > 12 ? h - 12 : h}${h >= 12 ? 'p' : 'a'}`;
-      const s = document.createElement('span'); s.textContent = v === 'invested' ? 'Inv' : v === 'spent' ? 'Spent' : '·';
+      const s = document.createElement('span'); s.textContent = v === 'invested' ? 'Inv' : v === 'spent' ? 'Spent' : '';
       cell.appendChild(b); cell.appendChild(s);
       cell.addEventListener('click', () => {
         if (!state.hourlyLogs[t]) state.hourlyLogs[t] = {};
@@ -2346,6 +2403,9 @@ ${notes}`;
     document.getElementById('onboard-next-btn').textContent = obIdx === 9 ? 'Finish & Calibrate' : 'Next';
   }
   document.getElementById('now-onboard-btn').addEventListener('click', openOnboard);
+  document.getElementById('start-interview').addEventListener('click', openOnboard);
+  document.getElementById('start-talk').addEventListener('click', () => switchView('speak'));
+  document.getElementById('start-dismiss').addEventListener('click', () => { state.firstRunDismissed = true; saveState(); renderNow(); showToast('Intro hidden'); });
   document.getElementById('j-onboard-btn').addEventListener('click', openOnboard);
   document.getElementById('close-onboard-btn').addEventListener('click', () => document.getElementById('onboard-modal').classList.add('hidden'));
   document.getElementById('onboard-prev-btn').addEventListener('click', () => { obAns[obIdx] = document.getElementById('onboard-answer').value.trim(); obIdx = Math.max(0, obIdx - 1); renderOnboard(); });
@@ -2376,7 +2436,7 @@ ${notes}`;
   function syncAI() {
     const pv = document.getElementById('ai-provider').value;
     document.getElementById('ai-key-fields').classList.toggle('hidden', pv === 'builtin');
-    document.getElementById('engine-status').textContent = (pv !== 'builtin' && state.ai.key.trim()) ? 'Live AI + RAG' : 'Offline Playbook';
+    const engEl = document.getElementById('engine-status'); engEl.textContent = (pv !== 'builtin' && state.ai.key.trim()) ? 'Live AI' : 'Offline'; engEl.title = (pv !== 'builtin' && state.ai.key.trim()) ? 'Live AI with retrieval over your human.md' : 'Offline playbook engine. Enable Live AI in Journey → AI & Voice.';
   }
   document.getElementById('ai-provider').addEventListener('change', syncAI);
   document.getElementById('save-ai-btn').addEventListener('click', () => {
@@ -2417,7 +2477,7 @@ ${notes}`;
     const kept = closed.filter(c => c.status === 'kept').length;
     const partial = closed.filter(c => c.status === 'partial').length;
     const rate = closed.length ? `${Math.round(((kept + partial * 0.5) / closed.length) * 100)}%` : '—';
-    document.getElementById('promise-rate').textContent = rate;
+    document.getElementById('promise-rate').textContent = rate === '—' ? '· no rate yet' : `· ${rate} kept`;
     document.getElementById('open-promise-count').textContent = `${open.length} open`;
     if (!open.length) {
       const e = document.createElement('div'); e.className = 'small'; e.textContent = 'No open promises. Lock 1 concrete promise above or tap "Lock Promise" in Speak.';
