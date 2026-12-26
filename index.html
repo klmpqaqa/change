@@ -400,6 +400,36 @@
   @media (max-width: 600px) {
     .grid-2 { grid-template-columns: 1fr; }
   }
+
+  /* Daily Path Checklist (Rohn & Tracy standards · 11:55 AM / 5 PM / 9 PM) */
+  .path-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .path-score { font-family: var(--serif); font-size: 27px; font-weight: 700; color: var(--primary); line-height: 1.05; text-align: right; white-space: nowrap; }
+  .path-score small { display: block; font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-top: 2px; }
+  .path-pill-row { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--ink-soft); font-weight: 600; margin-top: 6px; }
+  .path-win { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); margin-top: 9px; overflow: hidden; }
+  .path-win[open] { border-color: var(--border-strong); }
+  .path-win > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .path-win > summary::-webkit-details-marker { display: none; }
+  .path-wname { font-family: var(--serif); font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+  .path-wdue { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-top: 2px; }
+  .path-wdue.live { color: var(--accent); }
+  .path-wscore { margin-left: auto; font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+  .path-win[data-state="closed"] .path-wscore { color: var(--ink-soft); }
+  .path-body { padding: 0 12px 10px; }
+  .path-item { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 9px 2px; border-top: 1px solid var(--border); }
+  .path-item:active { background: var(--bg-subtle); }
+  .path-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--border-strong); flex-shrink: 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #F6F2EA; margin-top: 1px; }
+  .path-item.done .path-box { background: var(--primary); border-color: var(--primary); }
+  .path-item.done.late .path-box { background: var(--accent); border-color: var(--accent); }
+  .path-ptxt { flex: 1; min-width: 0; }
+  .path-plabel { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .path-item.done .path-plabel { color: var(--ink-muted); }
+  .path-psub { display: block; font-size: 11px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
+  .path-ppts { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); flex-shrink: 0; padding-top: 3px; white-space: nowrap; }
+  .path-item.done .path-ppts { color: var(--primary); }
+  .path-verdict { font-size: 12px; line-height: 1.45; color: var(--ink-muted); background: var(--bg-subtle); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+  .path-verdict b { color: var(--ink); font-weight: 700; }
+  .path-foot { font-size: 11px; color: var(--ink-soft); line-height: 1.4; margin-top: 9px; }
 </style>
 </head>
 <body>
@@ -488,6 +518,27 @@
         <button class="btn btn-accent btn-sm" id="recovery-mvr-btn" type="button">Log 2-Min Rep Now</button>
         <button class="btn btn-outline btn-sm" id="recovery-speak-btn" type="button">Talk to Mentor</button>
       </div>
+    </div>
+
+
+    <!-- Daily Path Checklist: Rohn & Tracy standards due 11:55 AM / 5 PM / 9 PM -->
+    <div class="card" id="path-card">
+      <div class="path-head">
+        <div>
+          <div class="eyebrow">Jim Rohn · Brian Tracy · The Path</div>
+          <h3 class="card-title" style="margin:0;">Today's Path Checklist</h3>
+        </div>
+        <div class="path-score"><span id="path-score">0</span><small>/ 100 pts</small></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="path-bar" style="width:2%"></div></div>
+      <div class="path-verdict" id="path-day-verdict"><b>Brian Tracy:</b> The day has no wins on the board yet. Pick the smallest one and start the streak.</div>
+      <div class="path-pill-row">
+        <span id="path-streak">Path streak 0d</span>
+        <span id="path-avg">7-day —</span>
+        <span id="path-windows-due">3 windows open</span>
+      </div>
+      <div id="path-windows"></div>
+      <div class="path-foot">Fifteen standards both mentors hold for anyone, in any circumstance — drawn from the 208-principle playbook (Eat That Frog, Single-Handling, Guard Your Evenings, promise-keeping, the daily lesson). Wins count in full inside their window; logged late they earn half, because the discipline includes the timing.</div>
     </div>
 
     <!-- 1-Tap Current Hour Reality Check -->
@@ -1135,6 +1186,8 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
       helpedCount: 0,
       missedCount: 0
     },
+    path: { date: todayISO(), done: {} },
+    pathHistory: {},
     revenueTarget: 100000,
     revenueTotal: 0,
     revenueLog: [],
@@ -1202,6 +1255,8 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
         dailyDials: p.dailyDials || {},
         dailyTouches: p.dailyTouches || {},
         parkedIdeas: p.parkedIdeas || d.parkedIdeas,
+        path: (p.path && p.path.done) ? { date: p.path.date || todayISO(), done: p.path.done } : d.path,
+        pathHistory: p.pathHistory || {},
         commitments: p.commitments || d.commitments,
         funnel: { ...d.funnel, ...(p.funnel || {}), gateMonths: (p.funnel?.gateMonths || [false, false, false]).slice(0, 3) },
         adaptation: { ...d.adaptation, ...(p.adaptation || {}), principleWeights: p.adaptation?.principleWeights || {}, hourStats: p.adaptation?.hourStats || {} }
@@ -1396,6 +1451,187 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
   document.getElementById('now-btn-invested').addEventListener('click', () => logCurrentHour('invested'));
   document.getElementById('now-btn-spent').addEventListener('click', () => logCurrentHour('spent'));
 
+  // ---- Daily Path Checklist (three deadline windows, grounded in the 208-principle playbook) ----
+  const PATH_WINDOWS = [
+    { id: 'morning', name: 'Morning Launch', due: '11:55 AM', mins: 11 * 60 + 55 },
+    { id: 'afternoon', name: 'Afternoon Execution', due: '5:00 PM', mins: 17 * 60 },
+    { id: 'evening', name: 'Evening Audit', due: '9:00 PM', mins: 21 * 60 }
+  ];
+  const PATH_ITEMS = [
+    { id: 'm1', win: 'morning', pts: 8, label: 'Up on your committed time', sub: 'No snooze spiral — decide once, not every morning.', m: 'Jim Rohn', q: 'Turn a one-time decision into a non-negotiable daily standard.' },
+    { id: 'm2', win: 'morning', pts: 10, label: '10 minutes of mindset first', sub: 'Read, gratitude, or visualize before the world gets you.', m: 'Brian Tracy', q: 'Spend 10 minutes every morning training your mindset (reading, gratitude, visualization).' },
+    { id: 'm3', win: 'morning', pts: 12, label: "Today's #1 written down", sub: 'Frog plus top three, on paper, before any screen.', m: 'Brian Tracy', q: 'Clear written plans save years of trial-and-error hard work.' },
+    { id: 'm4', win: 'morning', pts: 12, label: 'First 25–40 min on the hard thing', sub: 'The demanding task gets your first protected block.', m: 'Jim Rohn', q: 'Give the demanding task your first protected focus block (25–40 minutes).' },
+    { id: 'm5', win: 'morning', pts: 8, label: 'No feeds before the Frog', sub: 'No email, scrolling, or new ideas until it has started.', m: 'Jim Rohn', q: 'Urgent trivialities quietly crowd out important life-changing work.' },
+    { id: 'a1', win: 'afternoon', pts: 8, label: 'One money-making action', sub: 'A dial, an ask, a close — something that can pay.', m: 'Brian Tracy', q: "Develop a Sense of Urgency—repeat 'Do it now!' to join the top 2%." },
+    { id: 'a2', win: 'afternoon', pts: 7, label: 'Every promise kept or renegotiated', sub: 'Kept, or renegotiated out loud before it broke.', m: 'Jim Rohn', q: 'Words are no substitute for action—back every promise with execution.' },
+    { id: 'a3', win: 'afternoon', pts: 6, label: 'Single-handled your blocks', sub: 'One task at a time — no 500% switching tax.', m: 'Brian Tracy', q: 'Single-Handling: avoid the 500% time penalty of task-switching.' },
+    { id: 'a4', win: 'afternoon', pts: 5, label: 'Advanced or finished the #1', sub: 'Moved the Frog forward — not just touched it.', m: 'Jim Rohn', q: 'Put the roof on and light the fireplace before starting another foundation.' },
+    { id: 'a5', win: 'afternoon', pts: 4, label: 'One hard truth faced', sub: 'The conversation or the number you wanted to avoid.', m: 'Brian Tracy', q: 'Never complain, never explain—resist defending yourself or making excuses.' },
+    { id: 'e1', win: 'evening', pts: 5, label: 'Wrote the lesson of the day', sub: 'What made you a little more capable than yesterday.', m: 'Jim Rohn', q: "Ask every night: 'What did I do today that made me a little more capable than yesterday?'" },
+    { id: 'e2', win: 'evening', pts: 4, label: "Reviewed goals, set tomorrow's Frog", sub: 'Three minutes of review keeps the compass locked.', m: 'Brian Tracy', q: 'Make daily goal-setting and reviewing a lifelong habit, not a January-only event.' },
+    { id: 'e3', win: 'evening', pts: 4, label: 'Kept your 30-day discipline', sub: 'One rep, no exceptions, no renegotiating.', m: 'Jim Rohn', q: 'Keep small daily promises instead of making dramatic promises you quit on Day 4.' },
+    { id: 'e4', win: 'evening', pts: 3, label: 'One act of service or real gratitude', sub: 'Something given to someone else today.', m: 'Jim Rohn', q: 'Test your limits deliberately—see how much you can learn, earn, and give.' },
+    { id: 'e5', win: 'evening', pts: 4, label: 'Screens down, ideas parked', sub: "Guard the evening; protect tomorrow's energy.", m: 'Jim Rohn', q: 'Guard your evenings—an evening is a precious chunk of your life.' }
+  ];
+  const PATH_VERDICTS = {
+    morning: [
+      [100, 'Jim Rohn', 'Perfect start. You bought the day before it started selling you.'],
+      [80, 'Brian Tracy', 'Strong launch. One standard slipped — tighten it tomorrow.'],
+      [50, 'Brian Tracy', 'You started, then negotiated. The Frog came second.'],
+      [0, 'Jim Rohn', 'The morning got spent. Reset at 5 PM with one clean block.']
+    ],
+    afternoon: [
+      [100, 'Brian Tracy', 'Executed. That is what the top 2% do before dinner.'],
+      [80, 'Jim Rohn', 'Solid afternoon. One loop left open — close it tomorrow.'],
+      [50, 'Jim Rohn', 'Half invested, half spent. Finish one thing cleanly.'],
+      [0, 'Brian Tracy', 'The afternoon drifted. Pick one task and single-handle it.']
+    ],
+    evening: [
+      [100, 'Jim Rohn', 'Closed the day like a professional. Rest is earned now.'],
+      [80, 'Brian Tracy', 'Good close. Write the lesson before bed.'],
+      [50, 'Jim Rohn', 'You closed the day, but left the audit half-done.'],
+      [0, 'Jim Rohn', 'The evening ran you. Park the ideas and protect tomorrow.']
+    ]
+  };
+  const PATH_OPEN_NUDGE = {
+    morning: ['Brian Tracy', 'Nothing yet. Ten minutes of mindset before the phone.'],
+    afternoon: ['Brian Tracy', 'Nothing yet. One money-making action, then the rest.'],
+    evening: ['Jim Rohn', 'Nothing yet. Write the lesson of the day — cheapest win left.']
+  };
+  function pathDeadlineMs(dateIso, winId) {
+    const w = PATH_WINDOWS.find(x => x.id === winId);
+    const [y, mo, d] = dateIso.split('-').map(Number);
+    return new Date(y, mo - 1, d, Math.floor(w.mins / 60), w.mins % 60, 0, 0).getTime();
+  }
+  function pathItemPoints(item, ts, dateIso) {
+    if (!ts) return 0;
+    return Number(ts) > pathDeadlineMs(dateIso, item.win) ? Math.floor(item.pts / 2) : item.pts;
+  }
+  function pathItemLate(item, ts, dateIso) {
+    return !!ts && Number(ts) > pathDeadlineMs(dateIso, item.win);
+  }
+  function pathWindowScore(done, dateIso, winId) {
+    let earned = 0, max = 0;
+    PATH_ITEMS.filter(i => i.win === winId).forEach(i => {
+      max += i.pts; earned += pathItemPoints(i, (done || {})[i.id], dateIso);
+    });
+    return { earned, max, pct: max ? Math.round((earned / max) * 100) : 0 };
+  }
+  function pathDayScore(done, dateIso) {
+    const windows = PATH_WINDOWS.map(w => pathWindowScore(done, dateIso, w.id));
+    const earned = windows.reduce((a, b) => a + b.earned, 0);
+    const max = windows.reduce((a, b) => a + b.max, 0);
+    return { earned, max, pct: Math.round((earned / max) * 100), windows };
+  }
+  function rollPathDay() {
+    const t = todayISO();
+    if (!state.path || !state.path.done) state.path = { date: t, done: {} };
+    if (!state.pathHistory) state.pathHistory = {};
+    if (state.path.date && state.path.date !== t) {
+      state.pathHistory[state.path.date] = pathDayScore(state.path.done, state.path.date).pct;
+      state.path = { date: t, done: {} };
+      const keys = Object.keys(state.pathHistory).sort();
+      if (keys.length > 200) keys.slice(0, keys.length - 200).forEach(k => delete state.pathHistory[k]);
+      saveState();
+    }
+  }
+  function pathStreak() {
+    const meets = (v) => typeof v === 'number' && v >= 70;
+    let streak = 0;
+    let start = meets(pathDayScore(state.path.done || {}, todayISO()).pct) ? 0 : 1;
+    if (start === 0) streak = 1;
+    for (let i = Math.max(start, 1); i < 400; i++) {
+      if (!meets((state.pathHistory || {})[isoOffset(-i)])) break;
+      streak++;
+    }
+    return streak;
+  }
+  function pathSevenDayAvg() {
+    const vals = [pathDayScore(state.path.done || {}, todayISO()).pct];
+    for (let i = 1; i < 7; i++) {
+      const v = (state.pathHistory || {})[isoOffset(-i)];
+      if (typeof v === 'number') vals.push(v);
+    }
+    return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+  }
+  function pathVerdictFor(winId, pct, open) {
+    if (open && pct === 0) { const n = PATH_OPEN_NUDGE[winId]; return { who: n[0], text: n[1] }; }
+    if (open && pct < 50) return { who: 'Brian Tracy', text: 'Window still open. Keep stacking wins before the clock closes it.' };
+    const rows = PATH_VERDICTS[winId];
+    const row = rows.find(r => pct >= r[0]) || rows[rows.length - 1];
+    return { who: row[1], text: row[2] };
+  }
+  function pathDayVerdict(pct, allClosed) {
+    if (!allClosed) {
+      if (pct >= 85) return { who: 'Jim Rohn', text: 'Standard already cleared with hours to spare. Now protect it.' };
+      return { who: 'Brian Tracy', text: `Day in progress — ${pct} of 100 banked. The standard is 85 by 9 PM.` };
+    }
+    if (pct >= 85) return { who: 'Jim Rohn', text: 'On the path. This is what consistency is made of — small disciplines repeated daily.' };
+    if (pct >= 65) return { who: 'Brian Tracy', text: 'Mostly on the path. The gaps left are habits, not circumstances.' };
+    if (pct > 0) return { who: 'Jim Rohn', text: 'Off the path today — not a character verdict, a schedule one. One clean block flips it.' };
+    return { who: 'Brian Tracy', text: 'The day has no wins on the board yet. Pick the smallest one and start the streak.' };
+  }
+  const pathOpen = {};
+  function renderPath() {
+    rollPathDay();
+    const t = todayISO();
+    const now = Date.now();
+    const day = pathDayScore(state.path.done || {}, t);
+    const allClosed = PATH_WINDOWS.every(w => now > pathDeadlineMs(t, w.id));
+    const dv = pathDayVerdict(day.pct, allClosed);
+    const scoreEl = document.getElementById('path-score');
+    if (!scoreEl) return;
+    scoreEl.textContent = String(day.earned);
+    document.getElementById('path-bar').style.width = `${day.pct}%`;
+    document.getElementById('path-day-verdict').innerHTML = `<b>${dv.who}:</b> ${dv.text}`;
+    document.getElementById('path-streak').textContent = `Path streak ${pathStreak()}d`;
+    document.getElementById('path-avg').textContent = `7-day ${pathSevenDayAvg()}%`;
+    const closedCount = PATH_WINDOWS.filter(w => now > pathDeadlineMs(t, w.id)).length;
+    document.getElementById('path-windows-due').textContent = closedCount === 3 ? 'All windows closed' : `${3 - closedCount} window${3 - closedCount === 1 ? '' : 's'} open`;
+    const curWin = PATH_WINDOWS.find(w => now <= pathDeadlineMs(t, w.id));
+    document.getElementById('path-windows').innerHTML = PATH_WINDOWS.map((w, idx) => {
+      const sc = day.windows[idx];
+      const closed = now > pathDeadlineMs(t, w.id);
+      if (pathOpen[w.id] === undefined) {
+        const nothingLogged = PATH_ITEMS.every(i => !(state.path.done || {})[i.id]);
+        pathOpen[w.id] = curWin ? (!closed && w.id === curWin.id) : (nothingLogged && idx === PATH_WINDOWS.length - 1);
+      }
+      const items = PATH_ITEMS.filter(i => i.win === w.id).map(it => {
+        const ts = (state.path.done || {})[it.id];
+        const done = !!ts;
+        const late = pathItemLate(it, ts, t);
+        const left = done ? (late ? `${Math.floor(it.pts / 2)} late` : `+${it.pts}`) : String(it.pts);
+        return `<button class="path-item ${done ? 'done' : ''} ${late ? 'late' : ''}" type="button" role="checkbox" aria-checked="${done}" data-path-item="${it.id}" title="${it.m}: ${it.q}">
+          <span class="path-box">${done ? '✓' : ''}</span>
+          <span class="path-ptxt"><span class="path-plabel">${it.label}</span><span class="path-psub">${it.sub}</span></span>
+          <span class="path-ppts">${left}</span>
+        </button>`;
+      }).join('');
+      const v = pathVerdictFor(w.id, sc.pct, !closed);
+      return `<details class="path-win" data-state="${closed ? 'closed' : 'live'}" data-path-win="${w.id}" ${pathOpen[w.id] ? 'open' : ''}>
+        <summary><div><div class="path-wname">${w.name}</div><div class="path-wdue ${closed ? '' : 'live'}">${closed ? 'closed' : 'due'} ${w.due}</div></div><div class="path-wscore">${sc.earned}/${sc.max}</div></summary>
+        <div class="path-body">${items}<div class="path-verdict"><b>${v.who}:</b> ${v.text}</div></div>
+      </details>`;
+    }).join('');
+  }
+  document.getElementById('path-windows').addEventListener('click', (e) => {
+    const item = e.target.closest('[data-path-item]');
+    if (item) {
+      const id = item.dataset.pathItem;
+      if (!state.path.done) state.path.done = {};
+      if (state.path.done[id]) delete state.path.done[id];
+      else state.path.done[id] = Date.now();
+      markCheckInToday(); saveState();
+      const it = PATH_ITEMS.find(x => x.id === id);
+      if (state.path.done[id]) showToast(`${it.label} · +${pathItemPoints(it, state.path.done[id], todayISO())} pts`);
+      renderPath();
+      return;
+    }
+    const sum = e.target.closest('summary');
+    if (sum) pathOpen[sum.parentElement.dataset.pathWin] = !sum.parentElement.open;
+  });
+
   function renderNow() {
     const j = getJourneyDay();
     const hs = getHourlyStats();
@@ -1417,6 +1653,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     document.getElementById('nightguard-banner').classList.toggle('hidden', !isLate);
     renderParkedIdeas();
     renderPromises();
+    renderPath();
     recomputeAdaptiveMode();
     const ad = state.adaptation;
     document.getElementById('drift-banner').classList.toggle('hidden', (ad.spentStreak || 0) < 2);
@@ -1839,6 +2076,9 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
       considerations.push(`Balance check: $${(state.revenueTotal || 0).toLocaleString()} / $100K · Lowest Life Puzzle piece is ${lo.name} (${state.pillars[lo.key]}/10) — weigh how today's call shifts it.`);
     }
 
+    const pday = pathDayScore(state.path.done || {}, todayISO());
+    considerations.push(`Path checklist standing today: ${pday.earned}/100 (${pday.pct}%) — morning ${pday.windows[0].earned}/50, afternoon ${pday.windows[1].earned}/30, evening ${pday.windows[2].earned}/20. If a window's standard is missing, name that single standard in their own words before offering anything else.`);
+
     const qByPhase = {
       1: `Looking squarely at these factors with zero excuses, what is the one truth or decision you are ready to own right now?`,
       2: `Weighing who you are becoming against what is in front of you, which single target deserves your undivided commitment next?`,
@@ -1889,6 +2129,9 @@ ${state.goals.map((g, i) => `${i + 1}. ${g.text || '(blank)'}${g.starred ? ' ★
 - Today's Frog: ${frog ? frog.title : 'Not set'}
 - Hourly Ratio: ${hs.inv} inv / ${hs.sp} spent (${hs.ratio !== null ? hs.ratio + '%' : 'N/A'})
 - 5 Pieces: ${PILLARS.map(p => `${p.name} ${state.pillars[p.key]}`).join(', ')}
+- Path Checklist Today: ${pathDayScore(state.path.done || {}, todayISO()).earned}/100 (${pathDayScore(state.path.done || {}, todayISO()).pct}%) — morning ${pathDayScore(state.path.done || {}, todayISO()).windows[0].earned}/50 · afternoon ${pathDayScore(state.path.done || {}, todayISO()).windows[1].earned}/30 · evening ${pathDayScore(state.path.done || {}, todayISO()).windows[2].earned}/20
+- Path 7-Day Average: ${pathSevenDayAvg()}% · Path Streak: ${pathStreak()}d
+- Path Standards Missed Today: ${PATH_ITEMS.filter(i => !(state.path.done || {})[i.id]).map(i => i.label).join(' | ') || 'None — all fifteen cleared'}
 
 ## Phase 5 — Reference Group
 ${state.refGroup.map((r, i) => `${i + 1}. ${r.name || '(empty)'} (${r.impact})`).join('\n')}
