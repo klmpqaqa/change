@@ -416,8 +416,14 @@
   .path-wscore { margin-left: auto; font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--primary); white-space: nowrap; }
   .path-win[data-state="closed"] .path-wscore { color: var(--ink-soft); }
   .path-body { padding: 0 12px 10px; }
-  .path-item { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 9px 2px; border-top: 1px solid var(--border); }
-  .path-item:active { background: var(--bg-subtle); }
+  .path-item { border-top: 1px solid var(--border); }
+  .path-hit { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 9px 2px; }
+  .path-hit:active { background: var(--bg-subtle); }
+  .path-opts { display: flex; flex-wrap: wrap; gap: 5px; margin: -3px 0 9px 32px; }
+  .path-opt { font-size: 11px; font-weight: 700; color: var(--ink-soft); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 99px; padding: 5px 10px; }
+  .path-opt.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .path-advice { font-size: 11.5px; line-height: 1.45; color: var(--ink-muted); background: var(--accent-soft); border-radius: 9px; padding: 8px 10px; margin: 2px 0 4px; }
+  .path-advice b { color: var(--accent); }
   .path-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--border-strong); flex-shrink: 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #F6F2EA; margin-top: 1px; }
   .path-item.done .path-box { background: var(--primary); border-color: var(--primary); }
   .path-item.done.late .path-box { background: var(--accent); border-color: var(--accent); }
@@ -538,7 +544,7 @@
         <span id="path-windows-due">3 windows open</span>
       </div>
       <div id="path-windows"></div>
-      <div class="path-foot">Fifteen standards both mentors hold for anyone, in any circumstance — drawn from the 208-principle playbook (Eat That Frog, Single-Handling, Guard Your Evenings, promise-keeping, the daily lesson). Wins count in full inside their window; logged late they earn half, because the discipline includes the timing.</div>
+      <div class="path-foot">Fifteen standards both mentors hold for anyone, in any circumstance — drawn from the 208-principle playbook (Eat That Frog, Single-Handling, Guard Your Evenings, promise-keeping, the daily lesson). Morning standards come in versions that all earn the same points. Wins count in full inside their window; logged late they earn half, because the discipline includes the timing.</div>
     </div>
 
     <!-- 1-Tap Current Hour Reality Check -->
@@ -1458,11 +1464,16 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     { id: 'evening', name: 'Evening Audit', due: '9:00 PM', mins: 21 * 60 }
   ];
   const PATH_ITEMS = [
-    { id: 'm1', win: 'morning', pts: 8, label: 'Up on your committed time', sub: 'No snooze spiral — decide once, not every morning.', m: 'Jim Rohn', q: 'Turn a one-time decision into a non-negotiable daily standard.' },
-    { id: 'm2', win: 'morning', pts: 10, label: '10 minutes of mindset first', sub: 'Read, gratitude, or visualize before the world gets you.', m: 'Brian Tracy', q: 'Spend 10 minutes every morning training your mindset (reading, gratitude, visualization).' },
-    { id: 'm3', win: 'morning', pts: 12, label: "Today's #1 written down", sub: 'Frog plus top three, on paper, before any screen.', m: 'Brian Tracy', q: 'Clear written plans save years of trial-and-error hard work.' },
-    { id: 'm4', win: 'morning', pts: 12, label: 'First 25–40 min on the hard thing', sub: 'The demanding task gets your first protected block.', m: 'Jim Rohn', q: 'Give the demanding task your first protected focus block (25–40 minutes).' },
-    { id: 'm5', win: 'morning', pts: 8, label: 'No feeds before the Frog', sub: 'No email, scrolling, or new ideas until it has started.', m: 'Jim Rohn', q: 'Urgent trivialities quietly crowd out important life-changing work.' },
+    { id: 'm1', win: 'morning', pts: 8, label: 'Up on time', m: 'Jim Rohn', q: 'Turn a one-time decision into a non-negotiable daily standard.',
+      opts: { std: 'On your committed time, no snooze spiral.', easy: 'Within 30 minutes of it, no spiral.', hard: 'Before your alarm, first try.' } },
+    { id: 'm2', win: 'morning', pts: 10, label: 'Mindset first', m: 'Brian Tracy', q: 'Spend 10 minutes every morning training your mindset (reading, gratitude, visualization).',
+      opts: { std: '10 minutes of reading, gratitude, or visualization.', easy: '2 minutes of quiet breathing, no phone.', hard: '25–30 minutes of silence, then written gratitude.' } },
+    { id: 'm3', win: 'morning', pts: 12, label: 'Write the #1', m: 'Brian Tracy', q: 'Clear written plans save years of trial-and-error hard work.',
+      opts: { std: 'Frog and top three on paper before any screen.', easy: 'Say your #1 out loud, or type one line.', hard: 'Rewrite 10 goals fresh, then pick the #1.' } },
+    { id: 'm4', win: 'morning', pts: 12, label: 'First block', m: 'Jim Rohn', q: 'Give the demanding task your first protected focus block (25–40 minutes).',
+      opts: { std: '25–40 protected minutes on the hard thing.', easy: '10 minutes on it before anything else.', hard: '50–90 minute deep block before 11:55.' } },
+    { id: 'm5', win: 'morning', pts: 8, label: 'No feeds', m: 'Jim Rohn', q: 'Urgent trivialities quietly crowd out important life-changing work.',
+      opts: { std: 'No email, scrolling, or new ideas before it starts.', easy: 'Phone face-down until the first block begins.', hard: 'Phone in another room until the block ends.' } },
     { id: 'a1', win: 'afternoon', pts: 8, label: 'One money-making action', sub: 'A dial, an ask, a close — something that can pay.', m: 'Brian Tracy', q: "Develop a Sense of Urgency—repeat 'Do it now!' to join the top 2%." },
     { id: 'a2', win: 'afternoon', pts: 7, label: 'Every promise kept or renegotiated', sub: 'Kept, or renegotiated out loud before it broke.', m: 'Jim Rohn', q: 'Words are no substitute for action—back every promise with execution.' },
     { id: 'a3', win: 'afternoon', pts: 6, label: 'Single-handled your blocks', sub: 'One task at a time — no 500% switching tax.', m: 'Brian Tracy', q: 'Single-Handling: avoid the 500% time penalty of task-switching.' },
@@ -1478,8 +1489,8 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     morning: [
       [100, 'Jim Rohn', 'Perfect start. You bought the day before it started selling you.'],
       [80, 'Brian Tracy', 'Strong launch. One standard slipped — tighten it tomorrow.'],
-      [50, 'Brian Tracy', 'You started, then negotiated. The Frog came second.'],
-      [0, 'Jim Rohn', 'The morning got spent. Reset at 5 PM with one clean block.']
+      [50, 'Brian Tracy', 'You made a start. The rest is still available — take the lightest version next.'],
+      [0, 'Jim Rohn', 'This morning did not land — that is fine. Log the easiest line you can and let 5 PM be the reset.']
     ],
     afternoon: [
       [100, 'Brian Tracy', 'Executed. That is what the top 2% do before dinner.'],
@@ -1504,13 +1515,32 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     const [y, mo, d] = dateIso.split('-').map(Number);
     return new Date(y, mo - 1, d, Math.floor(w.mins / 60), w.mins % 60, 0, 0).getTime();
   }
-  function pathItemPoints(item, ts, dateIso) {
-    if (!ts) return 0;
-    return Number(ts) > pathDeadlineMs(dateIso, item.win) ? Math.floor(item.pts / 2) : item.pts;
+  function pathEntry(val) {
+    if (!val) return null;
+    if (typeof val === 'number') return { t: val, v: 'std' };
+    const t = Number(val.t) || 0;
+    return t ? { t, v: val.v || 'std' } : null;
   }
-  function pathItemLate(item, ts, dateIso) {
-    return !!ts && Number(ts) > pathDeadlineMs(dateIso, item.win);
+  function pathItemPoints(item, val, dateIso) {
+    const e = pathEntry(val);
+    if (!e) return 0;
+    return e.t > pathDeadlineMs(dateIso, item.win) ? Math.floor(item.pts / 2) : item.pts;
   }
+  function pathItemLate(item, val, dateIso) {
+    const e = pathEntry(val);
+    return !!e && e.t > pathDeadlineMs(dateIso, item.win);
+  }
+  function pathStretchDay() {
+    return [1, 3, 5].includes(new Date().getDay());
+  }
+  function pathMorningAdvice() {
+    const d = new Date().getDay();
+    if (d === 1) return "<b>Monday stretch:</b> pick one Stretch line if you can — it sets the week's tone. Lighter earns the same, nothing is deducted.";
+    if (d === 3) return '<b>Midweek stretch:</b> choose Stretch only where your energy is real. Every version earns the same points.';
+    if (d === 5) return '<b>Friday stretch:</b> one Stretch line, the rest easy. No choice costs you a point.';
+    return '<b>Easy path today:</b> name your #1, ten minutes on it, phone face-down. Every version earns the same points.';
+  }
+  const pathVariant = {};
   function pathWindowScore(done, dateIso, winId) {
     let earned = 0, max = 0;
     PATH_ITEMS.filter(i => i.win === winId).forEach(i => {
@@ -1569,7 +1599,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     }
     if (pct >= 85) return { who: 'Jim Rohn', text: 'On the path. This is what consistency is made of — small disciplines repeated daily.' };
     if (pct >= 65) return { who: 'Brian Tracy', text: 'Mostly on the path. The gaps left are habits, not circumstances.' };
-    if (pct > 0) return { who: 'Jim Rohn', text: 'Off the path today — not a character verdict, a schedule one. One clean block flips it.' };
+    if (pct > 0) return { who: 'Jim Rohn', text: 'The day leaned spent — information, not a verdict. One easy win now changes the direction.' };
     return { who: 'Brian Tracy', text: 'The day has no wins on the board yet. Pick the smallest one and start the streak.' };
   }
   const pathOpen = {};
@@ -1598,34 +1628,54 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
         pathOpen[w.id] = curWin ? (!closed && w.id === curWin.id) : (nothingLogged && idx === PATH_WINDOWS.length - 1);
       }
       const items = PATH_ITEMS.filter(i => i.win === w.id).map(it => {
-        const ts = (state.path.done || {})[it.id];
-        const done = !!ts;
-        const late = pathItemLate(it, ts, t);
+        const entry = pathEntry((state.path.done || {})[it.id]);
+        const done = !!entry;
+        const late = pathItemLate(it, entry, t);
+        const variant = done ? entry.v : null;
+        const text = it.opts ? (it.opts[variant] || it.opts.std) : it.sub;
         const left = done ? (late ? `${Math.floor(it.pts / 2)} late` : `+${it.pts}`) : String(it.pts);
-        return `<button class="path-item ${done ? 'done' : ''} ${late ? 'late' : ''}" type="button" role="checkbox" aria-checked="${done}" data-path-item="${it.id}" title="${it.m}: ${it.q}">
-          <span class="path-box">${done ? '✓' : ''}</span>
-          <span class="path-ptxt"><span class="path-plabel">${it.label}</span><span class="path-psub">${it.sub}</span></span>
-          <span class="path-ppts">${left}</span>
-        </button>`;
+        const chipKeys = ['std', 'easy'].concat(pathStretchDay() ? ['hard'] : []);
+        const chips = it.opts ? `<div class="path-opts">${chipKeys.map(k =>
+          `<button class="path-opt ${variant === k ? 'active' : ''}" type="button" data-path-opt="${it.id}" data-opt="${k}">${k === 'std' ? 'Standard' : k === 'easy' ? 'Lighter' : 'Stretch'}</button>`).join('')}</div>` : '';
+        return `<div class="path-item ${done ? 'done' : ''} ${late ? 'late' : ''}">
+          <button class="path-hit" type="button" role="checkbox" aria-checked="${done}" data-path-item="${it.id}" title="${it.m}: ${it.q}">
+            <span class="path-box">${done ? '✓' : ''}</span>
+            <span class="path-ptxt"><span class="path-plabel">${it.label}</span><span class="path-psub">${text}</span></span>
+            <span class="path-ppts">${left}</span>
+          </button>${chips}
+        </div>`;
       }).join('');
       const v = pathVerdictFor(w.id, sc.pct, !closed);
       return `<details class="path-win" data-state="${closed ? 'closed' : 'live'}" data-path-win="${w.id}" ${pathOpen[w.id] ? 'open' : ''}>
         <summary><div><div class="path-wname">${w.name}</div><div class="path-wdue ${closed ? '' : 'live'}">${closed ? 'closed' : 'due'} ${w.due}</div></div><div class="path-wscore">${sc.earned}/${sc.max}</div></summary>
-        <div class="path-body">${items}<div class="path-verdict"><b>${v.who}:</b> ${v.text}</div></div>
+        <div class="path-body">${w.id === 'morning' ? `<div class="path-advice">${pathMorningAdvice()}</div>` : ''}${items}<div class="path-verdict"><b>${v.who}:</b> ${v.text}</div></div>
       </details>`;
     }).join('');
   }
   document.getElementById('path-windows').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-path-opt]');
+    if (chip) {
+      const id = chip.dataset.pathOpt, key = chip.dataset.opt;
+      if (!state.path.done) state.path.done = {};
+      const cur = pathEntry(state.path.done[id]);
+      if (cur && cur.v === key) delete state.path.done[id];
+      else state.path.done[id] = { t: cur ? cur.t : Date.now(), v: key };
+      pathVariant[id] = key;
+      markCheckInToday(); saveState(); renderPath();
+      return;
+    }
     const item = e.target.closest('[data-path-item]');
     if (item) {
       const id = item.dataset.pathItem;
       if (!state.path.done) state.path.done = {};
-      if (state.path.done[id]) delete state.path.done[id];
-      else state.path.done[id] = Date.now();
-      markCheckInToday(); saveState();
       const it = PATH_ITEMS.find(x => x.id === id);
-      if (state.path.done[id]) showToast(`${it.label} · +${pathItemPoints(it, state.path.done[id], todayISO())} pts`);
-      renderPath();
+      if (pathEntry(state.path.done[id])) delete state.path.done[id];
+      else {
+        const v = (it.opts && pathVariant[id]) || 'std';
+        state.path.done[id] = { t: Date.now(), v: it.opts && !it.opts[v] ? 'std' : v };
+        showToast(`${it.label} · +${pathItemPoints(it, state.path.done[id], todayISO())} pts`);
+      }
+      markCheckInToday(); saveState(); renderPath();
       return;
     }
     const sum = e.target.closest('summary');
