@@ -1,0 +1,47 @@
+# Change — The 24-Month Daily Mentor (Jim Rohn & Brian Tracy)
+
+A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** philosophical foundation of radical self-responsibility with **Brian Tracy's** high-accountability execution system — engineered specifically for **24-month adherence (85%+)** on a **Samsung Galaxy S10 + MacroDroid Pro**, while working seamlessly on desktop, Letta Cloud, or Make.com / n8n.
+
+---
+
+## What Makes v3.0 Stick Over 24 Months
+
+1. **Thumb-First Mobile Command Center (`NOW` Tab):** Zero menu hunting. Opens straight to your **24-Month Journey Bar (Day X/730)**, **1-Tap Hourly Check (`INVESTED` / `SPENT`)**, **Today's #1 Frog + 25-Min Focus Timer**, **30-Day Discipline Rep (with 2-Minute Minimum Viable Rep fallback)**, and a giant thumb-zone **Voice Orb**.
+2. **Never-Miss-Twice Recovery Shield:** Missing a single day never triggers a shame reset to zero. The app surfaces a calm Phase 5 recovery banner with a 2-minute rep to keep your direction intact.
+3. **Native MacroDroid Pro Deep-Link Engine:** Launch exact mentor states automatically from your S10's **physical Bixby button**, alarm dismiss, hourly notification buttons, bedtime charger plug-in, or a **Distraction Shield** when opening social media apps ([full S10 + MacroDroid Pro blueprint](automation/macrodroid_s10_blueprint.md)).
+4. **Always-Growing Living Memory (`human.md`):** Tracks phase stall patterns, recurring excuses, hourly investment ratio, 10 goals, 30-day discipline graduations, and AI `[MEMORY_UPDATE]` notes — exportable anytime to **Letta Cloud** or **Google Docs**.
+5. **Offline-First PWA (`manifest.json` + `sw.js`):** Installs to your S10 home screen with zero browser chrome and instant launch.
+
+---
+
+## Repository Contents
+
+| File | Purpose |
+| :--- | :--- |
+| `index.html` | **The Daily Mentor v3.0** — Thumb-first S10 PWA, Voice Orb, 5-Phase Engine, MacroDroid Pro deep links, and Living `human.md` Brain |
+| `sw.js` | Offline-first Service Worker for instant PWA startup on Android |
+| `manifest.json` | Standalone Web App Manifest for Samsung S10 home screen install |
+| `USER_ADAPTATION_AUDIT.md` | Evidence-based audit adapting the mentor to your 700-day / $100K goal, EST peaks & failure modes |
+| `persona.md` | Full 5-Phase Rohn + Tracy operating manual & autonomous memory rewrite rules |
+| `knowledge/jim_rohn_core_library.md` | Distilled Jim Rohn mentor library from 11 core talks (uploadable to Letta Cloud / NotebookLM) |
+| `knowledge/brian_tracy_core_library.md` | Distilled Brian Tracy mentor library from 8 core programs (uploadable to Letta Cloud / NotebookLM) |
+| `knowledge/full_19_video_playbook.md` | **Complete 19-Video Playbook (208 principles)** — 10–11 points per video with *Why It Matters* & *What to Consider* |
+| `knowledge/sales_and_income_scenarios.md` | Tactical playbooks for cold-call objections, follow-ups, Kijiji compliance, builder procrastination & qualification doubt |
+| `knowledge/mentor_principles_db.json` | Machine-readable JSON database of all 208 principles for n8n, Make.com, or custom agents |
+| `human_template.md` | Living `human.md` user profile & evolving memory block |
+| `onboarding_interview.md` | 10-question Day-1 Baseline Audit & 10-Goal Onboarding Interview script |
+| `hourly_loop_prompts.md` | Morning, Hourly, Midday, Evening, and Phase 5 prompts |
+| `automation/macrodroid_ai_builder_prompt.md` | **MacroDroid Pro AI Builder Spec:** Copy-paste prompts to generate all 12 native macros (14+ daily touches × 24 months) |
+| `automation/gear_s3_macrodroid_million_dollar_setup.md` | **$1M Wrist Consigliere Blueprint:** Samsung Gear S3 (Tizen) + Galaxy S10 + MacroDroid Pro 10-Macro Suite + Direct Gemini HTTP Payload |
+| `automation/macrodroid_s10_blueprint.md` | **6 ready-to-build MacroDroid Pro macros for Samsung Galaxy S10** |
+| `automation/letta_cloud_setup.md` | 15-minute Letta Cloud dashboard setup guide |
+| `automation/n8n_make_setup.md` | 15-minute Make.com / n8n + Google Docs + Telegram setup guide |
+| `.github/workflows/deploy-pages.yml` | Auto-deploys `index.html` to GitHub Pages on push to `main` |
+
+---
+
+## Quick Start (Samsung Galaxy S10 + GitHub Pages)
+
+1. Push this repo to `https://github.com/klmpqaqa/change` and enable **Settings → Pages → Source: GitHub Actions**.
+2. Open `https://klmpqaqa.github.io/change/` in **Chrome** on your Samsung S10 → tap `⋮` → **Install app**.
+3. Follow [`automation/macrodroid_s10_blueprint.md`](automation/macrodroid_s10_blueprint.md) (or open **Journey → MacroDroid** inside the app) to copy your exact deep-link URLs into MacroDroid Pro.

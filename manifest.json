@@ -1,0 +1,11 @@
+{
+  "name": "The Daily Mentor — Rohn & Tracy",
+  "short_name": "Daily Mentor",
+  "description": "24-month voice-enabled daily mentor studio modeled on Jim Rohn and Brian Tracy, optimized for Samsung Galaxy S10 + MacroDroid Pro.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F2EA",
+  "theme_color": "#1F4E3D",
+  "orientation": "portrait-primary"
+}
