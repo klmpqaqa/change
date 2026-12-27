@@ -14,6 +14,8 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 6. **Offline-First PWA (`manifest.json` + `sw.js`):** Installs to your S10 home screen with zero browser chrome and instant launch.
 7. **Free-Form Journal + Growing Knowledge Base:** A searchable journal grouped by month that your mentors actually read — every entry is quoted back inside their advice, in the `Ask` action on a single entry, in their live system prompt, and inside `human.md`. Any video, book, or insight you find that you have not reflected on yet gets captured in **Journey → Brain → Add to Knowledge Base** (insight, source link, why it matters, and how it moves the $100K needle); it joins the 208 indexed principles as a citable source with no redeploy.
 8. **Fool-Proof Backup (nothing lost to a dead phone or cleared site data):** Everything is stored on-device first, then copied off-device automatically. Connect a GitHub token once in **Journey → Brain → Data Safety** and every save is mirrored within seconds to a secret gist of your own holding both `change-backup.json` and `human.md` — so a lost, wiped, or replaced phone costs nothing but a `Restore From Cloud` tap on the new one. A guard banner appears on the Now screen whenever the last off-device copy is over a week old, manual JSON export is stamped and tracked, restoring from a file or the cloud is deep-merged and reversible with **Undo Last Restore**, and storage-persistence is requested so the browser is far less likely to evict your data.
+9. **Shop Pipeline + Evidence Ledger (the antidote to "they won't do business with me"):** A call queue and record of what actually happened, built for the Lane #1 tire relay. Add shops with city, phone, and tier; each call ends in one tap (No answer, Conversation, Pilot offered, Said no) which sets the next touch date itself, so nothing depends on remembering. A counter tracks contacted / conversations / pilots / installs, and once the first conversation is logged the belief line stops saying "no conversations yet" and starts quoting the record back. The Evidence Log holds what the calls actually produced (an objection answered, a callback promised, a shop that listened), every entry flows into `human.md` and into the mentors' context, and the built-in playbook carries the 60-second opener, the five objections in the shop's own words, the one-page deal to put in writing, and a readiness check that says plainly whether the shop-facing promise is true yet.
+
 
 ---
 
@@ -21,7 +23,7 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 
 | File | Purpose |
 | :--- | :--- |
-| `index.html` | **The Daily Mentor v3.0** — Thumb-first S10 PWA, Voice Orb, 5-Phase Engine, MacroDroid Pro deep links, free-form Journal with month grouping & search, user-grown Knowledge Base, and Living `human.md` Brain |
+| `index.html` | **The Daily Mentor v3.0** — Thumb-first S10 PWA, Voice Orb, 5-Phase Engine, MacroDroid Pro deep links, free-form Journal with month grouping & search, Shop Pipeline with call queue & evidence ledger, user-grown Knowledge Base, and Living `human.md` Brain |
 | `sw.js` | Offline-first Service Worker for instant PWA startup on Android |
 | `manifest.json` | Standalone Web App Manifest for Samsung S10 home screen install |
 | `USER_ADAPTATION_AUDIT.md` | Evidence-based audit adapting the mentor to your 700-day / $100K goal, EST peaks & failure modes |

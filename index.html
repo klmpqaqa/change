@@ -750,6 +750,7 @@
       <button class="subtab" data-jtab="phases" type="button">5 Phases</button>
       <button class="subtab" data-jtab="plan" type="button">Goals &amp; #1 Task</button>
       <button class="subtab" data-jtab="review" type="button">Weekly</button>
+      <button class="subtab" data-jtab="shops" type="button">Shops</button>
       <button class="subtab" data-jtab="journal" type="button">Journal</button>
       <button class="subtab" data-jtab="brain" type="button">Brain</button>
       <button class="subtab" data-jtab="macrodroid" type="button">MacroDroid</button>
@@ -896,6 +897,108 @@
     </div>
 
     <!-- J4: JOURNAL -->
+    <!-- J4b: SHOP PIPELINE -->
+    <div class="jpanel hidden" id="jtab-shops">
+      <div class="card">
+        <div class="eyebrow">Lane #1 · The First Five</div>
+        <h3 class="card-title">Shop Pipeline</h3>
+        <p class="card-sub">You do not need to believe shops will say yes. You need a list with a next action and a record of what actually happened. Five conversations produce more certainty than five months of thinking about it.</p>
+        <div class="kpi-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px;">
+          <div class="kpi"><div class="v" id="shop-kpi-contacted">0</div><div class="l">Contacted</div></div>
+          <div class="kpi"><div class="v" id="shop-kpi-conv">0</div><div class="l">Conversations</div></div>
+          <div class="kpi"><div class="v" id="shop-kpi-pilots">0</div><div class="l">Pilots</div></div>
+          <div class="kpi"><div class="v" id="shop-kpi-installs">0</div><div class="l">Installs</div></div>
+        </div>
+        <div class="small" id="shop-belief" style="margin-bottom:10px;"></div>
+        <div class="small" id="shop-pace"></div>
+      </div>
+
+      <div class="card">
+        <div class="between" style="margin-bottom:8px;">
+          <h3 class="card-title" style="margin:0;">Call Queue</h3>
+          <span class="small" id="shop-queue-count"></span>
+        </div>
+        <p class="card-sub">Due today or overdue, soonest first. One call, then log the outcome — the next action sets itself.</p>
+        <div id="shop-queue"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Add a Shop</div>
+        <h3 class="card-title">New Prospect</h3>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field" style="margin:0;"><label for="shop-name">Shop name</label><input type="text" id="shop-name" placeholder="e.g. Bank Street Tire"></div>
+          <div class="field" style="margin:0;"><label for="shop-city">City / area</label><input type="text" id="shop-city" placeholder="Ottawa"></div>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="field" style="margin:0;"><label for="shop-phone">Phone</label><input type="tel" id="shop-phone" placeholder="613-000-0000"></div>
+          <div class="field" style="margin:0;"><label for="shop-tier">Tier</label>
+            <select id="shop-tier">
+              <option value="T1">Tier 1 · Ottawa core</option>
+              <option value="T2">Tier 2 · Ottawa ring</option>
+              <option value="T3">Tier 3 · later</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="shop-notes">Note (what you know about them)</label><input type="text" id="shop-notes" placeholder="Independent, busy Saturdays, does used tires…"></div>
+        <button class="btn btn-primary btn-sm" id="shop-add-btn" type="button">Add to Pipeline</button>
+      </div>
+
+      <div class="card">
+        <div class="between" style="margin-bottom:8px;">
+          <h3 class="card-title" style="margin:0;">Pipeline</h3>
+          <span class="small" id="shop-list-count"></span>
+        </div>
+        <div id="shop-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Evidence, Not Affirmation</div>
+        <h3 class="card-title">What the Record Says</h3>
+        <p class="card-sub">Every real conversation, objection handled, pilot agreed or install completed is evidence that contradicts "they won't do business with me." Log it here; the mentor reads it too.</p>
+        <div class="row" style="flex-wrap:nowrap;margin-bottom:10px;">
+          <input type="text" id="evidence-input" placeholder="e.g. Shop listened to the whole pitch before saying not now">
+          <button class="btn btn-primary btn-sm" id="evidence-add-btn" type="button">Log</button>
+        </div>
+        <div id="evidence-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Before You Dial</div>
+        <h3 class="card-title">Call Playbook</h3>
+        <details class="memory-details" open>
+          <summary>The 60-second opener</summary>
+          <div class="small" style="margin:8px 0;line-height:1.7;">
+            "Hi, is this the owner? I'm Sam — I run a tire lead service for Ottawa drivers. I'm not selling you software and there's no listing fee. I send you drivers who already know the all-in installed price, and you only pay when the tires actually go on. Can I send you two drivers this month at no cost, so you can see whether they show up?"
+          </div>
+          <div class="small" style="margin:8px 0;line-height:1.7;"><b>Then stop talking.</b> One ask, low friction, no pitch stack. If they say "send me an email", say yes and ask for the address — that is a real next step, not a rejection.</div>
+        </details>
+        <details class="memory-details">
+          <summary>The five objections and what to say</summary>
+          <div class="small" style="margin:8px 0;line-height:1.7;">
+            <b>"We don't pay referral fees."</b> Fair enough — don't commit to anything. Let me send two paying drivers this month first; you only pay $45 a set after the install is done and paid.<br><br>
+            <b>"Who are you?"</b> Sam, I'm local, I work with independent shops in Ottawa. Here's my number — call me back if it's easier. (Give a number that answers.)<br><br>
+            <b>"We're too busy."</b> That's exactly why this works — I'm not asking you to do anything new. Two drivers, your normal price, paid only on install. When's a better week?<br><br>
+            <b>"How do I know you'll send anyone?"</b> You don't yet. That's why the first two are free until they install. If nobody shows, it costs you nothing.<br><br>
+            <b>"Send me an email."</b> Happy to. What's the best address? (Then send within the hour, and call back in two days — email alone closes nothing.)
+          </div>
+        </details>
+        <details class="memory-details">
+          <summary>The deal to put in writing</summary>
+          <div class="small" style="margin:8px 0;line-height:1.7;">
+            $45 per set of four, $22.50 per pair. Charged only when a driver we sent has tires installed. No listing fee, no monthly fee. A shop's own customers are free — they must never be billed for their own walk-ins. Disputes settled by one phone call. A shop leaves by sending one message.<br><br>
+            Write this on one page a shop can keep, and confirm the billing and dispute terms before you quote them. The plain-language version is what turns "maybe" into a signature; the ambiguity is what keeps shops from starting.
+          </div>
+        </details>
+        <details class="memory-details">
+          <summary>Readiness check before any calling campaign</summary>
+          <div class="small" style="margin:8px 0;line-height:1.7;">
+            Do not run a large calling campaign until the shop-facing promise is true today: the site is production rather than staging, email actually arrives in an outside inbox, real terms exist in writing, and the prices a shop sees are real rather than demo data. The audit in <b>docs/FIRST_SHOP_PLAN.md</b> in your tires repo found those gaps on 26 December 2026 and lists the fixes.<br><br>
+            Until they are closed, run the manual concierge pilot instead — you personally match drivers, confirm the install, and collect the fee. That needs no software and still produces the only thing that will settle your doubt: a real install and a real payment.
+          </div>
+        </details>
+      </div>
+    </div>
+
     <div class="jpanel hidden" id="jtab-journal">
       <div class="card">
         <div class="eyebrow">Living Reflection</div>
@@ -1396,6 +1499,8 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     }],
     journalEntries: [],
     customKnowledge: [],
+    shops: [],
+    evidence: [],
     memory: { dominantPhase: 1, phaseCounts: { 1: 1, 2: 0, 3: 0, 4: 0, 5: 0 }, excuseCounts: {}, notes: [] },
     checkInDays: [],
     topicCounter: {},
@@ -1425,6 +1530,8 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
       memory: { ...d.memory, ...(p.memory || {}), phaseCounts: { ...d.memory.phaseCounts, ...(p.memory?.phaseCounts || {}) }, excuseCounts: p.memory?.excuseCounts || {}, notes: p.memory?.notes || [] },
       journalEntries: Array.isArray(p.journalEntries) ? p.journalEntries : [],
       customKnowledge: Array.isArray(p.customKnowledge) ? p.customKnowledge : [],
+      shops: Array.isArray(p.shops) ? p.shops : [],
+      evidence: Array.isArray(p.evidence) ? p.evidence : [],
       hourlyLogs: p.hourlyLogs || {},
       revenueTotal: Number(p.revenueTotal || 0),
       revenueTarget: Number(p.revenueTarget || 100000),
@@ -1536,6 +1643,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     if (jname === 'brain') renderBrain();
     if (jname === 'macrodroid') renderMacroLinks();
     if (jname === 'plan') { renderTasks(); renderGoals(); renderPuzzle(); }
+    if (jname === 'shops') renderShops();
   }
   document.querySelectorAll('#j-tabs .subtab').forEach(t => t.addEventListener('click', () => switchJTab(t.dataset.jtab)));
 
@@ -2313,6 +2421,11 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     if (/new app|replit|build another|new idea|side project|another tool|tinker|scrape|code a/i.test(userText)) {
       considerations.unshift(`One-Lane Firewall: You opened 8+ builds in 12 months. Park this idea in the Idea Parking Lot right now unless Lane #1 (${state.activeLane}) already cleared $1,500/mo × 3 months.`);
     }
+    if (/shop|dial|call|prospect|objection|pitch|believ|they won'?t|reject|dart/i.test(userText)) {
+      const sst = shopStats();
+      const nxt = shopQueue()[0];
+      considerations.unshift(`Pipeline Evidence: ${sst.contacted} shops contacted, ${sst.conv} conversations, ${sst.pilots} pilots agreed, ${sst.installs} installs logged.${nxt ? ` Next call due: ${nxt.name} (${shopMeta(nxt.status).label}).` : ' Nothing is due — add the next five shop names on the Shops tab.'} Belief follows evidence; make one call before arguing with the feeling.`);
+    }
     if (/not qualified|no degree|why would they pay|impostor|imposter|just sales|unqualified/i.test(userText)) {
       considerations.unshift(`Qualification Reality Check: The marketplace pays for solved problems & completed installs, NOT diplomas. You already proved real sales ability and got a shop "yes" — trust that evidence.`);
     }
@@ -2392,6 +2505,12 @@ ${journalBlock}
 ## Knowledge Base Additions (${kbEntries.length} captured by me)
 ${kbBlock}
 
+## Shop Pipeline (Lane #1)
+${(state.shops || []).length ? (state.shops || []).slice(0, 25).map(x => `- ${x.name}${x.city ? ' (' + x.city + ')' : ''} · ${shopMeta(x.status).label} · last ${x.lastTouch || 'never'} · next ${x.nextTouch || '—'}${x.installs ? ' · ' + x.installs + ' installs' : ''}`).join('\n') : '- No shops added yet'}
+
+## Evidence Log — What the Record Says
+${(state.evidence || []).length ? (state.evidence || []).slice(0, 20).map(x => `- [${x.date}] ${x.text}`).join('\n') : '- None logged yet'}
+
 ## Recurring Excuses
 ${exc}
 
@@ -2408,7 +2527,7 @@ ${notes}`;
     const wk = computeWeeklyStats();
     const hd = getLearnedPeakAndDriftHours();
     const wkBlock = `\n7-DAY TELEMETRY: ${wk.dials} dials/reps | $${wk.rev} rev | ${wk.invPct === null ? 'N/A' : wk.invPct + '%'} invested | Promise-Keep Rate: ${wk.promiseRate === null ? 'N/A' : wk.promiseRate + '%'}\nADAPTIVE MODEL STATE: Tone=${state.adaptation.toneMode} | Rohn ${state.adaptation.rohnWeight}% / Tracy ${100 - (state.adaptation.rohnWeight || 50)}% | Spent-Streak=${state.adaptation.spentStreak || 0} | Learned Peak=${hd.peak || 'learning'} | Learned Drift=${hd.drift || 'learning'}`;
-    const sys = `${PERSONA_MD}\nActive lens: ${persona}${scBlock}${wkBlock}${journalPromptBlock()}${customKnowledgeBlock()}\nOPEN COMMITMENTS TO CHECK:\n${openPr}\n\nRELEVANT PRINCIPLES (19-video library + user additions):\n${ragBlock}\n\nLIVE HUMAN MEMORY:\n${compileHumanMD()}`;
+    const sys = `${PERSONA_MD}\nActive lens: ${persona}${scBlock}${wkBlock}${journalPromptBlock()}${customKnowledgeBlock()}${shopContextBlock()}\nOPEN COMMITMENTS TO CHECK:\n${openPr}\n\nRELEVANT PRINCIPLES (19-video library + user additions):\n${ragBlock}\n\nLIVE HUMAN MEMORY:\n${compileHumanMD()}`;
     const recent = state.messages.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.role === 'user' ? m.text : messageToSpeech(m) }));
     let txt = '';
     if (state.ai.provider === 'gemini') {
@@ -3013,6 +3132,192 @@ ${notes}`;
     r.readAsText(f); e.target.value = '';
   });
 
+  // ==================== SHOP PIPELINE (Lane #1 execution) ====================
+  const SHOP_STATUSES = [
+    { id: 'new', label: 'Not called', next: 0 },
+    { id: 'no_answer', label: 'No answer', next: 2 },
+    { id: 'conversation', label: 'Conversation', next: 2 },
+    { id: 'pilot_offered', label: 'Pilot offered', next: 4 },
+    { id: 'pilot_active', label: 'Pilot active', next: 7 },
+    { id: 'paying', label: 'Paying', next: 0 },
+    { id: 'dormant', label: 'Dormant', next: 60 },
+    { id: 'no', label: 'Said no', next: 0 }
+  ];
+  const shopEsc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shopMeta = (id) => SHOP_STATUSES.find(x => x.id === id) || SHOP_STATUSES[0];
+  function shopStats() {
+    const shops = state.shops || [];
+    const convIds = ['conversation', 'pilot_offered', 'pilot_active', 'paying', 'no'];
+    return {
+      total: shops.length,
+      contacted: shops.filter(x => x.lastTouch).length,
+      conv: shops.filter(x => convIds.includes(x.status)).length,
+      pilots: shops.filter(x => ['pilot_active', 'paying'].includes(x.status)).length,
+      installs: shops.reduce((a, x) => a + Number(x.installs || 0), 0)
+    };
+  }
+  function shopQueue() {
+    const t = todayISO();
+    return (state.shops || [])
+      .filter(x => !['paying', 'no'].includes(x.status))
+      .filter(x => !x.nextTouch || x.nextTouch <= t)
+      .sort((a, b) => String(a.nextTouch || '').localeCompare(String(b.nextTouch || '')))
+      .slice(0, 5);
+  }
+  function shopSetStatus(id, status) {
+    const shop = (state.shops || []).find(x => x.id === id);
+    if (!shop) return;
+    const meta = shopMeta(status);
+    shop.status = status;
+    shop.lastTouch = todayISO();
+    shop.nextTouch = meta.next ? isoOffset(meta.next) : '';
+    saveState(); renderShops();
+    showToast(`${shop.name} · ${meta.label}${meta.next ? ' · next touch in ' + meta.next + 'd' : ''}`);
+  }
+  function shopLogInstall(id) {
+    const shop = (state.shops || []).find(x => x.id === id);
+    if (!shop) return;
+    shop.installs = Number(shop.installs || 0) + 1;
+    shop.lastTouch = todayISO();
+    if (shop.status === 'pilot_offered') shop.status = 'pilot_active';
+    saveState(); renderShops();
+    showToast(`${shop.name}: install ${shop.installs} logged. That is revenue evidence.`);
+  }
+  function shopPush(id, days) {
+    const shop = (state.shops || []).find(x => x.id === id);
+    if (!shop) return;
+    shop.nextTouch = isoOffset(days);
+    saveState(); renderShops();
+    showToast(`Next touch moved to ${fmtDate(shop.nextTouch)}.`);
+  }
+  function shopRemove(id) {
+    const shop = (state.shops || []).find(x => x.id === id);
+    if (!shop) return;
+    if (!window.confirm(`Remove ${shop.name} from the pipeline?`)) return;
+    state.shops = (state.shops || []).filter(x => x.id !== id);
+    saveState(); renderShops();
+  }
+  function shopAdd() {
+    const name = document.getElementById('shop-name').value.trim();
+    if (!name) { showToast('Give the shop a name first.'); return; }
+    if (!state.shops) state.shops = [];
+    state.shops.unshift({
+      id: uid(), name,
+      city: document.getElementById('shop-city').value.trim(),
+      phone: document.getElementById('shop-phone').value.trim(),
+      tier: document.getElementById('shop-tier').value,
+      notes: document.getElementById('shop-notes').value.trim(),
+      status: 'new', createdAt: todayISO(), lastTouch: '', nextTouch: todayISO(), installs: 0, objection: ''
+    });
+    ['shop-name', 'shop-city', 'shop-phone', 'shop-notes'].forEach(k => { document.getElementById(k).value = ''; });
+    saveState(); renderShops();
+    showToast(`${name} added. It is due in the call queue today.`);
+  }
+  function shopAddEvidence() {
+    const el = document.getElementById('evidence-input');
+    const text = el.value.trim();
+    if (!text) return;
+    if (!state.evidence) state.evidence = [];
+    state.evidence.unshift({ id: uid(), date: todayISO(), text });
+    el.value = '';
+    saveState(); renderShops();
+    showToast('Logged as evidence.');
+  }
+  function renderShopEvidence() {
+    const wrap = document.getElementById('evidence-list');
+    if (!wrap) return;
+    const items = state.evidence || [];
+    if (!items.length) { wrap.innerHTML = '<div class="small">Nothing logged yet. A single conversation is evidence — record it the moment it happens.</div>'; return; }
+    wrap.innerHTML = items.slice(0, 12).map(e => `<div class="item-row" style="gap:8px;"><span style="flex:1;font-size:12.5px;">[${shopEsc(e.date)}] ${shopEsc(e.text)}</span><button class="btn-ghost btn-sm" type="button" data-ev-del="${shopEsc(e.id)}">×</button></div>`).join('');
+  }
+  function renderShops() {
+    if (!document.getElementById('shop-queue')) return;
+    const st = shopStats();
+    document.getElementById('shop-kpi-contacted').textContent = String(st.contacted);
+    document.getElementById('shop-kpi-conv').textContent = String(st.conv);
+    document.getElementById('shop-kpi-pilots').textContent = String(st.pilots);
+    document.getElementById('shop-kpi-installs').textContent = String(st.installs);
+
+    const belief = document.getElementById('shop-belief');
+    belief.innerHTML = st.conv === 0
+      ? `<b>No conversations logged yet.</b> That is exactly why the doubt feels true — it has no data behind it. One call today gives it its first fact.`
+      : `<b>The record says:</b> ${st.contacted} shop${st.contacted === 1 ? '' : 's'} contacted, ${st.conv} conversation${st.conv === 1 ? '' : 's'}, ${st.pilots} pilot${st.pilots === 1 ? '' : 's'} agreed, ${st.installs} install${st.installs === 1 ? '' : 's'}. "They won't do business with me" is now a hypothesis with counter-evidence, not a fact.`;
+
+    const j = getJourneyDay();
+    const daysLeft = Math.max(1, 700 - j.day + 1);
+    const remaining = Math.max(0, (state.revenueTarget || 100000) - (state.revenueTotal || 0));
+    const perDay = remaining / daysLeft;
+    const setsDay = perDay / 45;
+    document.getElementById('shop-pace').innerHTML = `<b>Pace to $100K:</b> $${Math.round(perDay).toLocaleString()}/day needed from here across ${daysLeft} remaining days. At $45 a set that is ${setsDay.toFixed(1)} installs/day, about ${Math.ceil(setsDay * 7)} installs a week. ${(state.revenueTotal || 0) > 0 ? `Revenue logged so far: $${(state.revenueTotal || 0).toLocaleString()}.` : (st.installs > 0 ? 'An install is logged but no fee is recorded — add the $45 on the Now screen once the shop pays.' : 'No revenue yet. The first paid install is the whole game.')}`;
+
+    const queue = shopQueue();
+    document.getElementById('shop-queue-count').textContent = queue.length ? `${queue.length} due` : '';
+    const qWrap = document.getElementById('shop-queue');
+    qWrap.innerHTML = queue.length ? queue.map(x => `
+      <div class="item-row" style="display:block;padding:10px;">
+        <div class="between" style="margin-bottom:6px;">
+          <div><b style="font-size:13.5px;">${shopEsc(x.name)}</b> <span class="small">${shopEsc(x.city || '')}${x.phone ? ' · ' + shopEsc(x.phone) : ''}</span></div>
+          <span class="small">${shopEsc(shopMeta(x.status).label)}${x.nextTouch && x.nextTouch < todayISO() ? ' · overdue' : ''}</span>
+        </div>
+        <div class="row" style="flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-outline btn-sm" type="button" data-shop-set="${shopEsc(x.id)}" data-status="no_answer">No answer</button>
+          <button class="btn btn-outline btn-sm" type="button" data-shop-set="${shopEsc(x.id)}" data-status="conversation">Conversation</button>
+          <button class="btn btn-accent btn-sm" type="button" data-shop-set="${shopEsc(x.id)}" data-status="pilot_offered">Pilot offered</button>
+          <button class="btn btn-outline btn-sm" type="button" data-shop-set="${shopEsc(x.id)}" data-status="no">Said no</button>
+        </div>
+      </div>`).join('') : '<div class="small">Nothing due. Add the next few shops, or push a follow-up forward from the pipeline below.</div>';
+
+    const all = state.shops || [];
+    document.getElementById('shop-list-count').textContent = all.length ? `${all.length} shops` : '';
+    document.getElementById('shop-list').innerHTML = all.length ? all.map(x => `
+      <div class="item-row" style="display:block;padding:9px;">
+        <div class="between" style="margin-bottom:6px;gap:8px;">
+          <div style="min-width:0;"><b style="font-size:13px;">${shopEsc(x.name)}</b><div class="small" style="margin-top:2px;">${shopEsc(x.city || '—')}${x.phone ? ' · ' + shopEsc(x.phone) : ''}${x.installs ? ' · ' + x.installs + ' install' + (x.installs === 1 ? '' : 's') : ''}${x.lastTouch ? ' · last ' + shopEsc(x.lastTouch) : ''}</div></div>
+          <select data-shop-status="${shopEsc(x.id)}" style="max-width:130px;">
+            ${SHOP_STATUSES.map(m => `<option value="${m.id}"${m.id === x.status ? ' selected' : ''}>${m.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="row" style="flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-outline btn-sm" type="button" data-shop-install="${shopEsc(x.id)}">+ Install</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-shop-push="${shopEsc(x.id)}" data-days="3">Push 3d</button>
+          <span class="small" style="align-self:center;">next ${shopEsc(x.nextTouch || '—')}</span>
+          <button class="btn-ghost btn-sm" type="button" data-shop-del="${shopEsc(x.id)}" style="margin-left:auto;">×</button>
+        </div>
+      </div>`).join('') : '<div class="small">No shops yet. Add one prospect above — the goal is five conversations, not a perfect list.</div>';
+
+    renderShopEvidence();
+  }
+  document.getElementById('shop-add-btn').addEventListener('click', shopAdd);
+  document.getElementById('evidence-add-btn').addEventListener('click', shopAddEvidence);
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-shop-status]');
+    if (sel) shopSetStatus(sel.dataset.shopStatus, sel.value);
+  });
+  document.addEventListener('click', (e) => {
+    const set = e.target.closest('[data-shop-set]');
+    if (set) { shopSetStatus(set.dataset.shopSet, set.dataset.status); return; }
+    const inst = e.target.closest('[data-shop-install]');
+    if (inst) { shopLogInstall(inst.dataset.shopInstall); return; }
+    const push = e.target.closest('[data-shop-push]');
+    if (push) { shopPush(push.dataset.shopPush, Number(push.dataset.days || 3)); return; }
+    const del = e.target.closest('[data-shop-del]');
+    if (del) { shopRemove(del.dataset.shopDel); return; }
+    const evd = e.target.closest('[data-ev-del]');
+    if (evd) {
+      state.evidence = (state.evidence || []).filter(x => x.id !== evd.dataset.evDel);
+      saveState(); renderShops();
+    }
+  });
+  function shopContextBlock() {
+    const shops = state.shops || [];
+    if (!shops.length && !(state.evidence || []).length) return '';
+    const st = shopStats();
+    const lines = shops.slice().sort((a, b) => String(a.nextTouch || '').localeCompare(String(b.nextTouch || ''))).slice(0, 8)
+      .map(x => `- ${x.name}${x.city ? ' (' + x.city + ')' : ''} · ${shopMeta(x.status).label} · last touch ${x.lastTouch || 'never'}${x.nextTouch ? ' · next ' + x.nextTouch : ''}${x.objection ? ' · objection: ' + x.objection : ''}`);
+    const ev = (state.evidence || []).slice(0, 8).map(x => `- [${x.date}] ${x.text}`);
+    return `\nSHOP PIPELINE (Lane #1 real prospects — use these names when advising on calls):\nTotals: ${st.contacted} contacted | ${st.conv} conversations | ${st.pilots} pilots agreed | ${st.installs} installs\n${lines.join('\n') || '- No shops added yet'}${ev.length ? '\nEVIDENCE THE USER HAS LOGGED:\n' + ev.join('\n') : ''}`;
+  }
+
   // ==================== FOOL-PROOF BACKUP (local export + private GitHub gist) ====================
   const BACKUP_CFG_KEY = 'rohn_tracy_mentor_v3_backupcfg';
   const PRE_SNAP_KEY = 'rohn_tracy_mentor_v3_presnapshot';
@@ -3447,7 +3752,7 @@ ${notes}`;
     sendMessage(`Run my Weekly Board Review: ${wk.dials} dials/reps, $${wk.rev} revenue, ${wk.invPct ?? 'N/A'}% invested, ${wk.promiseRate ?? 'N/A'}% promises kept. What single lever should I fix next week?`);
   });
 
-  function renderJourneyAll() { renderHourly(); renderPhases(); renderTasks(); renderGoals(); renderPuzzle(); renderWeeklyReview(); renderBrain(); renderJournal(); renderMacroLinks(); }
+  function renderJourneyAll() { renderHourly(); renderPhases(); renderTasks(); renderGoals(); renderPuzzle(); renderWeeklyReview(); renderShops(); renderBrain(); renderJournal(); renderMacroLinks(); }
 
   // Deep-Link Handler for MacroDroid Pro on Samsung Galaxy S10
   function handleDeepLinks() {
