@@ -499,6 +499,16 @@
       </div>
     </div>
 
+    <!-- Backup Guard: fires when no off-device backup exists in 7 days -->
+    <div class="recovery-banner hidden" id="backup-banner" style="border-color:var(--accent);background:var(--bg-elevated);">
+      <strong>Protect the 700-Day Record</strong>
+      <div class="muted" style="margin-bottom:8px;" id="backup-banner-text">Clearing site data or losing this phone erases everything. Save an off-device copy now.</div>
+      <div class="row">
+        <button class="btn btn-accent btn-sm" id="backup-banner-btn" type="button">Back Up Now</button>
+        <button class="btn btn-outline btn-sm" id="backup-banner-later" type="button">Remind Me Tomorrow</button>
+      </div>
+    </div>
+
     <!-- Late-Night Guardrail (auto-shown 22:00-02:00 or ?mode=nightguard) -->
     <div class="recovery-banner hidden" id="nightguard-banner" style="border-color:var(--rohn);background:var(--bg-elevated);">
       <strong style="color:var(--rohn);">Late-Night Firewall (10 PM–2 AM)</strong>
@@ -952,6 +962,34 @@
       </div>
 
       <div class="card">
+        <div class="eyebrow">Fool-Proof Backup</div>
+        <h3 class="card-title">Data Safety</h3>
+        <p class="card-sub">Everything lives in this browser until you back it up. Turn on auto-backup once and every change is copied to a secret GitHub gist of your own — unlisted, reachable only through its link — so it can be recovered on any device, even if this phone is lost or its data is cleared.</p>
+        <div class="small" id="backup-status" style="margin-bottom:10px;">Checking backup status…</div>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn btn-primary btn-sm" id="bk-now-btn" type="button">Back Up Now</button>
+          <button class="btn btn-outline btn-sm" id="bk-restore-btn" type="button">Restore From Cloud</button>
+          <button class="btn btn-outline btn-sm hidden" id="bk-undo-btn" type="button">Undo Last Restore</button>
+        </div>
+        <details class="memory-details">
+          <summary>Set up auto-backup (2 minutes, one time)</summary>
+          <div class="small" style="margin:8px 0;line-height:1.7;">
+            1. On any device open <b>github.com/settings/tokens/new</b> and name it "change-backup".<br>
+            2. Tick only the <b>gist</b> scope. Generate it and copy the token (it starts with ghp_ or github_pat_).<br>
+            3. Paste it below and press Connect. A secret gist called change-backup.json is created, then updated automatically after that.
+          </div>
+          <div class="row" style="flex-wrap:nowrap;">
+            <input type="password" id="bk-token" placeholder="Paste GitHub token (gist scope only)" autocomplete="off">
+            <button class="btn btn-primary btn-sm" id="bk-connect-btn" type="button">Connect</button>
+          </div>
+          <div class="small" style="margin-top:8px;">The token stays in this browser and is never written into your backup files. Revoke it anytime on GitHub.</div>
+        </details>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn btn-ghost btn-sm" id="bk-disconnect-btn" type="button">Disconnect Cloud Backup</button>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="eyebrow">Grow the Library</div>
         <h3 class="card-title">Add to Knowledge Base</h3>
         <p class="card-sub">Capture a video, book, or insight you have not reflected on yet. It joins your 208 principles and your mentors start citing it immediately.</p>
@@ -1373,35 +1411,40 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     }]
   });
 
+  function mergeState(p) {
+    const d = defaultState();
+    if (!p || typeof p !== 'object') return d;
+    return {
+      ...d, ...p,
+      ai: { ...d.ai, ...(p.ai || {}) },
+      pillars: { ...d.pillars, ...(p.pillars || {}) },
+      phase1: { ...d.phase1, ...(p.phase1 || {}) },
+      phase2: { ...d.phase2, ...(p.phase2 || {}), steps: (p.phase2?.steps || d.phase2.steps).slice(0, 12) },
+      phase3: { ...d.phase3, ...(p.phase3 || {}), sevenSteps: (p.phase3?.sevenSteps || d.phase3.sevenSteps).slice(0, 7), graduated: p.phase3?.graduated || [] },
+      refGroup: (p.refGroup && p.refGroup.length === 5) ? p.refGroup : d.refGroup,
+      memory: { ...d.memory, ...(p.memory || {}), phaseCounts: { ...d.memory.phaseCounts, ...(p.memory?.phaseCounts || {}) }, excuseCounts: p.memory?.excuseCounts || {}, notes: p.memory?.notes || [] },
+      journalEntries: Array.isArray(p.journalEntries) ? p.journalEntries : [],
+      customKnowledge: Array.isArray(p.customKnowledge) ? p.customKnowledge : [],
+      hourlyLogs: p.hourlyLogs || {},
+      revenueTotal: Number(p.revenueTotal || 0),
+      revenueTarget: Number(p.revenueTarget || 100000),
+      revenueLog: p.revenueLog || [],
+      dailyDials: p.dailyDials || {},
+      dailyTouches: p.dailyTouches || {},
+      parkedIdeas: p.parkedIdeas || d.parkedIdeas,
+      path: (p.path && p.path.done) ? { date: p.path.date || todayISO(), done: p.path.done } : d.path,
+      pathHistory: p.pathHistory || {},
+      commitments: p.commitments || d.commitments,
+      funnel: { ...d.funnel, ...(p.funnel || {}), gateMonths: (p.funnel?.gateMonths || [false, false, false]).slice(0, 3) },
+      adaptation: { ...d.adaptation, ...(p.adaptation || {}), principleWeights: p.adaptation?.principleWeights || {}, hourStats: p.adaptation?.hourStats || {} }
+    };
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('rohn_tracy_mentor_v2') || localStorage.getItem('rohn_tracy_mentor_v1');
       if (!raw) return defaultState();
-      const p = JSON.parse(raw); const d = defaultState();
-      return {
-        ...d, ...p,
-        ai: { ...d.ai, ...(p.ai || {}) },
-        pillars: { ...d.pillars, ...(p.pillars || {}) },
-        phase1: { ...d.phase1, ...(p.phase1 || {}) },
-        phase2: { ...d.phase2, ...(p.phase2 || {}), steps: (p.phase2?.steps || d.phase2.steps).slice(0, 12) },
-        phase3: { ...d.phase3, ...(p.phase3 || {}), sevenSteps: (p.phase3?.sevenSteps || d.phase3.sevenSteps).slice(0, 7), graduated: p.phase3?.graduated || [] },
-        refGroup: (p.refGroup && p.refGroup.length === 5) ? p.refGroup : d.refGroup,
-        memory: { ...d.memory, ...(p.memory || {}), phaseCounts: { ...d.memory.phaseCounts, ...(p.memory?.phaseCounts || {}) }, excuseCounts: p.memory?.excuseCounts || {}, notes: p.memory?.notes || [] },
-        journalEntries: Array.isArray(p.journalEntries) ? p.journalEntries : [],
-        customKnowledge: Array.isArray(p.customKnowledge) ? p.customKnowledge : [],
-        hourlyLogs: p.hourlyLogs || {},
-        revenueTotal: Number(p.revenueTotal || 0),
-        revenueTarget: Number(p.revenueTarget || 100000),
-        revenueLog: p.revenueLog || [],
-        dailyDials: p.dailyDials || {},
-        dailyTouches: p.dailyTouches || {},
-        parkedIdeas: p.parkedIdeas || d.parkedIdeas,
-        path: (p.path && p.path.done) ? { date: p.path.date || todayISO(), done: p.path.done } : d.path,
-        pathHistory: p.pathHistory || {},
-        commitments: p.commitments || d.commitments,
-        funnel: { ...d.funnel, ...(p.funnel || {}), gateMonths: (p.funnel?.gateMonths || [false, false, false]).slice(0, 3) },
-        adaptation: { ...d.adaptation, ...(p.adaptation || {}), principleWeights: p.adaptation?.principleWeights || {}, hourStats: p.adaptation?.hourStats || {} }
-      };
+      return mergeState(JSON.parse(raw));
     } catch { return defaultState(); }
   }
 
@@ -1412,7 +1455,10 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
       if (state.journalEntries && state.journalEntries.length > 3000) state.journalEntries = state.journalEntries.slice(0, 3000);
       if (state.memory && state.memory.notes && state.memory.notes.length > 150) state.memory.notes = state.memory.notes.slice(0, 150);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {}
+      scheduleAutoBackup();
+    } catch (err) {
+      try { showToast('Storage full — export a backup now, then clear old chat history.'); } catch {}
+    }
   };
 
   function showToast(msg) {
@@ -1864,6 +1910,7 @@ Structure every coaching reply to sharpen the user's own judgment in the moment:
     const missedYesterday = state.checkInDays.length > 0 && !state.checkInDays.includes(isoOffset(-1)) && !state.checkInDays.includes(t);
     document.getElementById('recovery-banner').classList.toggle('hidden', !missedYesterday);
     document.getElementById('start-card').classList.toggle('hidden', !!state.firstRunDismissed);
+    renderBackupBanner();
 
     // Current hour card
     document.getElementById('now-hour-title').textContent = `${hrLabel} Reality Check`;
@@ -2942,11 +2989,196 @@ ${notes}`;
   }
   document.getElementById('dl-human-btn').addEventListener('click', () => dlFile('human.md', compileHumanMD()));
   document.getElementById('dl-persona-btn').addEventListener('click', () => dlFile('persona.md', PERSONA_MD));
-  document.getElementById('export-btn').addEventListener('click', () => dlFile(`daily-mentor-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json'));
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+    dlFile(`change-backup-${stamp}.json`, backupPayload(), 'application/json');
+    saveBackupCfg({ lastExportAt: Date.now() });
+    renderBackupStatus(); renderBackupBanner();
+    showToast('Full backup file saved to your device.');
+  });
   document.getElementById('import-input').addEventListener('change', e => {
     const f = e.target.files?.[0]; if (!f) return;
-    const r = new FileReader(); r.onload = () => { try { state = { ...defaultState(), ...JSON.parse(String(r.result)) }; saveState(); initUI(); showToast('Backup restored!'); } catch { showToast('Invalid JSON'); } };
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const parsed = JSON.parse(String(r.result));
+        const incoming = parsed.state || parsed;
+        if (!incoming || typeof incoming !== 'object' || !incoming.startDate) throw new Error('not a Change backup');
+        snapshotBeforeRestore();
+        state = mergeState(incoming);
+        saveState(); initUI(); renderBackupStatus();
+        showToast('Backup restored. Undo available in Data Safety.');
+      } catch { showToast('That file is not a valid Change backup.'); }
+    };
     r.readAsText(f); e.target.value = '';
+  });
+
+  // ==================== FOOL-PROOF BACKUP (local export + private GitHub gist) ====================
+  const BACKUP_CFG_KEY = 'rohn_tracy_mentor_v3_backupcfg';
+  const PRE_SNAP_KEY = 'rohn_tracy_mentor_v3_presnapshot';
+  const backupCfg = () => {
+    try { return JSON.parse(localStorage.getItem(BACKUP_CFG_KEY) || '{}') || {}; } catch { return {}; }
+  };
+  function saveBackupCfg(patch) {
+    const next = { ...backupCfg(), ...patch };
+    try { localStorage.setItem(BACKUP_CFG_KEY, JSON.stringify(next)); } catch {}
+    return next;
+  }
+  function lastOffDeviceAt() {
+    const c = backupCfg();
+    return Math.max(Number(c.lastBackupAt || 0), Number(c.lastExportAt || 0));
+  }
+  function daysSince(ts) { return ts ? Math.floor((Date.now() - ts) / 86400000) : null; }
+  function backupPayload() {
+    return JSON.stringify({ app: 'change-daily-mentor', schema: 3, exportedAt: new Date().toISOString(), state }, null, 2);
+  }
+  function backupFiles() {
+    return {
+      'change-backup.json': { content: backupPayload() },
+      'human.md': { content: compileHumanMD() }
+    };
+  }
+  function renderBackupStatus() {
+    const el = document.getElementById('backup-status');
+    if (!el) return;
+    const c = backupCfg();
+    const last = lastOffDeviceAt();
+    const age = daysSince(last);
+    const when = last ? new Date(last).toLocaleString() : 'never';
+    if (c.token && c.gistId) {
+      el.innerHTML = `<b style="color:var(--accent);">Auto-backup ON</b> · Last cloud copy: ${when}${age !== null && age >= 1 ? ` (${age}d ago)` : ''}${c.lastError ? `<br><span style="color:var(--danger);">Last error: ${c.lastError}</span>` : ''}`;
+    } else if (c.token) {
+      el.innerHTML = `<b style="color:var(--accent);">Token saved</b> · No gist yet — press Back Up Now to create it.${c.lastError ? `<br><span style="color:var(--danger);">Last error: ${c.lastError}</span>` : ''}`;
+    } else if (last) {
+      el.innerHTML = `<b>Manual backups only</b> · Last off-device copy: ${when}${age !== null ? ` (${age}d ago)` : ''}. Turn on auto-backup below so this stops depending on memory.`;
+    } else {
+      el.innerHTML = '<b style="color:var(--danger);">No off-device copy yet.</b> This phone is the only place the record exists.';
+    }
+    const undoBtn = document.getElementById('bk-undo-btn');
+    if (undoBtn) undoBtn.classList.toggle('hidden', !localStorage.getItem(PRE_SNAP_KEY));
+  }
+  function snapshotBeforeRestore() {
+    try { localStorage.setItem(PRE_SNAP_KEY, JSON.stringify({ at: Date.now(), state })); } catch {}
+  }
+  function ghHeaders(c) {
+    return { Authorization: `Bearer ${c.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  }
+  async function cloudBackup(silent = false) {
+    const c = backupCfg();
+    if (!c.token) { if (!silent) showToast('Connect a GitHub token first — see Data Safety.'); return false; }
+    const body = JSON.stringify({ description: 'Change — daily mentor backup (private)', public: false, files: backupFiles() });
+    try {
+      let res = null, gistId = c.gistId;
+      if (gistId) {
+        res = await fetch(`https://api.github.com/gists/${gistId}`, { method: 'PATCH', headers: ghHeaders(c), body });
+        if (res.status === 404) gistId = null;
+        else if (res.status === 401) throw new Error('GitHub rejected the token (401)');
+        else if (!res.ok) throw new Error(`GitHub error ${res.status}`);
+      }
+      if (!gistId) {
+        res = await fetch('https://api.github.com/gists', { method: 'POST', headers: ghHeaders(c), body });
+        if (res.status === 401) throw new Error('GitHub rejected the token (401)');
+        if (!res.ok) throw new Error(`GitHub error ${res.status}`);
+        const j = await res.json();
+        gistId = j.id;
+      }
+      saveBackupCfg({ gistId, lastBackupAt: Date.now(), lastError: '' });
+      renderBackupStatus(); renderBackupBanner();
+      if (!silent) showToast('Backed up to your private GitHub gist.');
+      return true;
+    } catch (err) {
+      const msg = String((err && err.message) || err);
+      saveBackupCfg({ lastError: msg });
+      renderBackupStatus();
+      if (!silent) showToast(`Backup failed: ${msg}`);
+      return false;
+    }
+  }
+  async function cloudRestore() {
+    const c = backupCfg();
+    if (!c.token || !c.gistId) { showToast('Connect cloud backup first — see the steps above.'); return; }
+    try {
+      const res = await fetch(`https://api.github.com/gists/${c.gistId}`, { headers: ghHeaders(c) });
+      if (!res.ok) throw new Error(`GitHub error ${res.status}`);
+      const j = await res.json();
+      const files = j.files || {};
+      const f = files['change-backup.json'] || Object.values(files)[0];
+      if (!f || !f.content) throw new Error('No backup file inside the gist');
+      const parsed = JSON.parse(f.content);
+      const incoming = parsed.state || parsed;
+      if (!incoming || typeof incoming !== 'object' || !incoming.startDate) throw new Error('Unrecognised backup format');
+      snapshotBeforeRestore();
+      state = mergeState(incoming);
+      saveState(); initUI(); renderBackupStatus();
+      showToast('Restored from cloud. Undo is available in Data Safety.');
+    } catch (err) { showToast(`Restore failed: ${String((err && err.message) || err)}`); }
+  }
+  function undoLastRestore() {
+    try {
+      const raw = localStorage.getItem(PRE_SNAP_KEY);
+      if (!raw) { showToast('Nothing to undo.'); return; }
+      const snap = JSON.parse(raw);
+      if (!snap || !snap.state) { showToast('Nothing to undo.'); return; }
+      state = mergeState(snap.state);
+      saveState(); initUI(); localStorage.removeItem(PRE_SNAP_KEY); renderBackupStatus();
+      showToast('Previous data restored.');
+    } catch { showToast('Could not undo that restore.'); }
+  }
+  let autoBackupTimer = null;
+  function scheduleAutoBackup() {
+    if (autoBackupTimer) return;
+    autoBackupTimer = setTimeout(() => {
+      autoBackupTimer = null;
+      const c = backupCfg();
+      if (!c.token) return;
+      if (Date.now() - Number(c.lastBackupAt || 0) < 6 * 60 * 1000) return;
+      cloudBackup(true);
+    }, 10000);
+  }
+  function renderBackupBanner() {
+    const el = document.getElementById('backup-banner');
+    if (!el) return;
+    const c = backupCfg();
+    const last = lastOffDeviceAt();
+    const age = daysSince(last);
+    const stale = !last || age >= 7;
+    el.classList.toggle('hidden', !stale || c.dismissedAt === todayISO());
+    if (!stale) return;
+    const txt = document.getElementById('backup-banner-text');
+    if (txt) txt.textContent = !last
+      ? 'No off-device copy exists yet. Clearing site data or losing this phone erases everything — save a copy now.'
+      : `Your last off-device backup was ${age} days ago. One tap keeps 700 days of evidence safe.`;
+  }
+  document.getElementById('bk-now-btn').addEventListener('click', () => cloudBackup(false));
+  document.getElementById('bk-connect-btn').addEventListener('click', async () => {
+    const t = document.getElementById('bk-token').value.trim();
+    if (!/^[A-Za-z0-9_]{20,}$/.test(t)) { showToast('Paste a valid GitHub token.'); return; }
+    saveBackupCfg({ token: t, lastError: '' });
+    document.getElementById('bk-token').value = '';
+    showToast('Token saved — testing the connection…');
+    await cloudBackup(false);
+  });
+  document.getElementById('bk-restore-btn').addEventListener('click', cloudRestore);
+  document.getElementById('bk-undo-btn').addEventListener('click', undoLastRestore);
+  document.getElementById('bk-disconnect-btn').addEventListener('click', () => {
+    saveBackupCfg({ token: '', gistId: '', lastError: '' });
+    renderBackupStatus(); renderBackupBanner();
+    showToast('Cloud backup disconnected. Any existing gist stays on GitHub.');
+  });
+  document.getElementById('backup-banner-btn').addEventListener('click', async () => {
+    const c = backupCfg();
+    if (c.token) await cloudBackup(false);
+    else {
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+      dlFile(`change-backup-${stamp}.json`, backupPayload(), 'application/json');
+      saveBackupCfg({ lastExportAt: Date.now() });
+      showToast('Backup file saved. For automatic protection, use Brain → Data Safety.');
+    }
+    renderBackupStatus(); renderBackupBanner();
+  });
+  document.getElementById('backup-banner-later').addEventListener('click', () => {
+    saveBackupCfg({ dismissedAt: todayISO() });
+    renderBackupBanner();
   });
 
   // MacroDroid S10 Deep-Link Generator
@@ -3253,11 +3485,21 @@ ${notes}`;
     document.getElementById('ai-key').value = state.ai.key || '';
     syncAI();
     initJournal();
+    renderBackupStatus(); renderBackupBanner();
     renderNow(); renderMessages(); renderJourneyAll();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
   }
 
   initUI();
   handleDeepLinks();
+  scheduleAutoBackup();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden') return;
+    const c = backupCfg();
+    if (!c.token) return;
+    if (Date.now() - Number(c.lastBackupAt || 0) < 6 * 60 * 1000) return;
+    cloudBackup(true);
+  });
 })();
 </script>
 </body>

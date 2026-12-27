@@ -13,6 +13,7 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 5. **Always-Growing Living Memory (`human.md`):** Tracks phase stall patterns, recurring excuses, hourly investment ratio, 10 goals, 30-day discipline graduations, and AI `[MEMORY_UPDATE]` notes — exportable anytime to **Letta Cloud** or **Google Docs**.
 6. **Offline-First PWA (`manifest.json` + `sw.js`):** Installs to your S10 home screen with zero browser chrome and instant launch.
 7. **Free-Form Journal + Growing Knowledge Base:** A searchable journal grouped by month that your mentors actually read — every entry is quoted back inside their advice, in the `Ask` action on a single entry, in their live system prompt, and inside `human.md`. Any video, book, or insight you find that you have not reflected on yet gets captured in **Journey → Brain → Add to Knowledge Base** (insight, source link, why it matters, and how it moves the $100K needle); it joins the 208 indexed principles as a citable source with no redeploy.
+8. **Fool-Proof Backup (nothing lost to a dead phone or cleared site data):** Everything is stored on-device first, then copied off-device automatically. Connect a GitHub token once in **Journey → Brain → Data Safety** and every save is mirrored within seconds to a secret gist of your own holding both `change-backup.json` and `human.md` — so a lost, wiped, or replaced phone costs nothing but a `Restore From Cloud` tap on the new one. A guard banner appears on the Now screen whenever the last off-device copy is over a week old, manual JSON export is stamped and tracked, restoring from a file or the cloud is deep-merged and reversible with **Undo Last Restore**, and storage-persistence is requested so the browser is far less likely to evict your data.
 
 ---
 
@@ -31,6 +32,7 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 | `knowledge/sales_and_income_scenarios.md` | Tactical playbooks for cold-call objections, follow-ups, Kijiji compliance, builder procrastination & qualification doubt |
 | `knowledge/mentor_principles_db.json` | Machine-readable JSON database of all 208 principles for n8n, Make.com, or custom agents |
 | `human_template.md` | Living `human.md` user profile & evolving memory block (journal reflections and captured knowledge append automatically on export) |
+| `index.html` → Data Safety | **Backup engine:** local-first saves, automatic secret-gist cloud backup, manual JSON export/import with undo, and a stale-backup guard (no extra files or server required) |
 | `onboarding_interview.md` | 10-question Day-1 Baseline Audit & 10-Goal Onboarding Interview script |
 | `hourly_loop_prompts.md` | Morning, Hourly, Midday, Evening, and Phase 5 prompts |
 | `automation/macrodroid_ai_builder_prompt.md` | **MacroDroid Pro AI Builder Spec:** Copy-paste prompts to generate all 12 native macros (14+ daily touches × 24 months) |
