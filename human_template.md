@@ -3,6 +3,8 @@
 > **Pre-Calibrated, Non-Sensitive Operational Baseline** (edit anytime inside the app or directly in Letta Cloud / Google Docs).
 > Strictly additive: new patterns, wins, and mentor hypotheses are appended over your 700-day (~24-month) transformation.
 
+> On export, two live sections are appended automatically: **Journal — Recent Reflections** (your own free-form entries) and **Knowledge Base Additions** (insights you captured). Both are read by your mentors, so keep them honest.
+
 **Mission Horizon:** $100,000 in 700 Days (~24 Months) · Escaping 15-Year Limbo → Disciplined Business Owner/Operator  
 **Current Dominant Phase:** Phase 1 → Phase 4 Execution Lock  
 **Active Revenue Lane #1:** Ontario Tire Relay (Ottawa Tier-1 first: 5+ shops & 10+ deals/wk before expanding cities)  

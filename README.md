@@ -12,6 +12,7 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 4. **Native MacroDroid Pro Deep-Link Engine:** Launch exact mentor states automatically from your S10's **physical Bixby button**, alarm dismiss, hourly notification buttons, bedtime charger plug-in, or a **Distraction Shield** when opening social media apps ([full S10 + MacroDroid Pro blueprint](automation/macrodroid_s10_blueprint.md)).
 5. **Always-Growing Living Memory (`human.md`):** Tracks phase stall patterns, recurring excuses, hourly investment ratio, 10 goals, 30-day discipline graduations, and AI `[MEMORY_UPDATE]` notes — exportable anytime to **Letta Cloud** or **Google Docs**.
 6. **Offline-First PWA (`manifest.json` + `sw.js`):** Installs to your S10 home screen with zero browser chrome and instant launch.
+7. **Free-Form Journal + Growing Knowledge Base:** A searchable journal grouped by month that your mentors actually read — every entry is quoted back inside their advice, in the `Ask` action on a single entry, in their live system prompt, and inside `human.md`. Any video, book, or insight you find that you have not reflected on yet gets captured in **Journey → Brain → Add to Knowledge Base** (insight, source link, why it matters, and how it moves the $100K needle); it joins the 208 indexed principles as a citable source with no redeploy.
 
 ---
 
@@ -19,7 +20,7 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 
 | File | Purpose |
 | :--- | :--- |
-| `index.html` | **The Daily Mentor v3.0** — Thumb-first S10 PWA, Voice Orb, 5-Phase Engine, MacroDroid Pro deep links, and Living `human.md` Brain |
+| `index.html` | **The Daily Mentor v3.0** — Thumb-first S10 PWA, Voice Orb, 5-Phase Engine, MacroDroid Pro deep links, free-form Journal with month grouping & search, user-grown Knowledge Base, and Living `human.md` Brain |
 | `sw.js` | Offline-first Service Worker for instant PWA startup on Android |
 | `manifest.json` | Standalone Web App Manifest for Samsung S10 home screen install |
 | `USER_ADAPTATION_AUDIT.md` | Evidence-based audit adapting the mentor to your 700-day / $100K goal, EST peaks & failure modes |
@@ -29,7 +30,7 @@ A **retention-first, voice-enabled mentorship system** combining **Jim Rohn's** 
 | `knowledge/full_19_video_playbook.md` | **Complete 19-Video Playbook (208 principles)** — 10–11 points per video with *Why It Matters* & *What to Consider* |
 | `knowledge/sales_and_income_scenarios.md` | Tactical playbooks for cold-call objections, follow-ups, Kijiji compliance, builder procrastination & qualification doubt |
 | `knowledge/mentor_principles_db.json` | Machine-readable JSON database of all 208 principles for n8n, Make.com, or custom agents |
-| `human_template.md` | Living `human.md` user profile & evolving memory block |
+| `human_template.md` | Living `human.md` user profile & evolving memory block (journal reflections and captured knowledge append automatically on export) |
 | `onboarding_interview.md` | 10-question Day-1 Baseline Audit & 10-Goal Onboarding Interview script |
 | `hourly_loop_prompts.md` | Morning, Hourly, Midday, Evening, and Phase 5 prompts |
 | `automation/macrodroid_ai_builder_prompt.md` | **MacroDroid Pro AI Builder Spec:** Copy-paste prompts to generate all 12 native macros (14+ daily touches × 24 months) |
