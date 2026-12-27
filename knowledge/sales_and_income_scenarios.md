@@ -1,6 +1,6 @@
 # Real-World Sales, Income & Daily Life Scenario Playbooks
 
-> **Companion to `knowledge/full_19_video_playbook.md`** — upload into **Letta Cloud**, NotebookLM, Claude Projects, or Gemini Gems so your mentor handles everyday revenue & life situations with concrete tactical playbooks grounded in Jim Rohn & Brian Tracy.
+> **Companion to `knowledge/full_video_playbook.md`** — upload into **Letta Cloud**, NotebookLM, Claude Projects, or Gemini Gems so your mentor handles everyday revenue & life situations with concrete tactical playbooks grounded in Jim Rohn & Brian Tracy.
 
 ---
 

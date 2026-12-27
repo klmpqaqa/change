@@ -1,6 +1,6 @@
-# Full 19-Video Mentor Playbook (Jim Rohn + Brian Tracy)
+# Full 20-Video Mentor Playbook (Jim Rohn + Brian Tracy)
 
-> **19 Videos · 208 Actionable Principles** — each paired with **Why It Matters** and **What to Consider In the Moment** so the mentor builds independent judgment instead of replacing your thinking.
+> **20 Videos · 219 Actionable Principles** — each paired with **Why It Matters** and **What to Consider In the Moment** so the mentor builds independent judgment instead of replacing your thinking.
 
 ## 1. Jim Rohn — Best Life Ever (REMASTERED) (`https://youtu.be/AfO9qtjg66o` · *Original Seminar*)
 
@@ -682,3 +682,39 @@
 10. **Turn every major ambition into immediate daily work on your plan.**
    - *Why it matters:* A plan sitting in a notebook produces zero change; one daily block brings it alive.
    - *What to consider in the moment:* Consider which single line from your plan gets 25 focused minutes today.
+
+## 20. Jim Rohn — Five Simple Steps to Move from Average to Fortune (`https://youtu.be/i3fVKiC63yo` · *Rohn-Inspired*)
+
+1. **Five steps from average to fortune: get serious, get smart, get going, get excited, get away.**
+   - *Why it matters:* Ambition without a sequence scatters into busyness, while naming the five moves turns a vague wish to improve into an order of operations you can follow.
+   - *What to consider in the moment:* Consider which of the five steps you are currently skipping, because that is the step holding the other four back.
+2. **Get serious—not grim, but serious—about your goals and your personal development.**
+   - *Why it matters:* Seriousness is the entry fee nobody charges you for; without it, the same effort drifts toward entertainment instead of a future.
+   - *What to consider in the moment:* Consider whether your last seven days look like a person building something or a person being kept pleasantly occupied.
+3. **Ten years from now you will surely arrive. The only question is where, and as whom.**
+   - *Why it matters:* Time passes whether or not you aim it, so an unexamined decade still delivers a destination you never chose.
+   - *What to consider in the moment:* Consider what the next ten years build automatically if you change nothing this week.
+4. **Learning is the beginning of wealth. Motivation without education just produces a motivated fool.**
+   - *Why it matters:* Energy aimed by an untrained mind burns hot and lands nowhere, while information applied quietly compounds into income.
+   - *What to consider in the moment:* Consider whether you are chasing another dose of motivation when the actual gap is a skill or a piece of information.
+5. **Hearing it once is no sign you have got it—listen again until it changes what you do.**
+   - *Why it matters:* Familiarity feels like mastery, which is why people leave a seminar unchanged and then blame the seminar.
+   - *What to consider in the moment:* Consider which single recording or book deserves a tenth pass instead of adding a new one to the pile.
+6. **Your philosophy is the set of the sail. The same wind blows on everybody; the difference is what you do with it.**
+   - *Why it matters:* Blaming conditions keeps you a passenger, while adjusting your own thinking puts the destination back in your hands.
+   - *What to consider in the moment:* Consider whether this week's complaint is really a request for better wind instead of a better sail.
+7. **Don't wish it was easier, wish you were better. Don't wish for fewer problems, wish for more skills.**
+   - *Why it matters:* Wishing for lighter circumstances postpones growth indefinitely, while a skill upgrade makes the same circumstances survivable and profitable.
+   - *What to consider in the moment:* Consider which single skill would turn today's hardest problem into an ordinary task.
+8. **Unapplied learning is a pile of building materials with no building—get going.**
+   - *Why it matters:* A person who keeps hauling sand, gravel, windows, and roofing to the site but never frames a wall ends up with a yard full of supplies and no shelter.
+   - *What to consider in the moment:* Consider what you already know well enough to build with today, before learning one more thing.
+9. **Clean up neglect first: should-could-don't is the wrong track, and everything affects everything else.**
+   - *Why it matters:* The person who wants to straighten out the corporation but has not straightened out the garage never gets handed the larger assignment.
+   - *What to consider in the moment:* Consider the small undone thing you keep walking past, and do that before anything ambitious.
+10. **Get excited that on any day you choose, you can change your life—deep excitement, not surface hype.**
+   - *Why it matters:* Capacity is rarely the problem; people who believe change requires a dramatic event wait forever, while quiet conviction starts it this afternoon.
+   - *What to consider in the moment:* Consider what you would start today if you truly believed the next twelve months could look different.
+11. **Get away: be alone, reflect, and learn to live well as well as earn well.**
+   - *Why it matters:* A person who learns to earn but never learns to live spends the money joylessly, and the imbalance eventually shows up in the work itself.
+   - *What to consider in the moment:* Consider scheduling one unhurried block this week with no output attached to it.

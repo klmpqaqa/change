@@ -1,9 +1,9 @@
-# Jim Rohn Core Mentor Library — Distilled From 11 Key Talks
+# Jim Rohn Core Mentor Library — Distilled From 12 Key Talks
 
 > **Upload directly into Letta Cloud (Archival Memory / Data Sources), Claude Projects, Gemini Gems, or Make.com / n8n.**
 > Distilled specifically for a **24-month character & persona transformation** alongside Brian Tracy's execution system.
 >
-> *Source transparency:* Videos #1, #2, #3, and #5 are authentic original Jim Rohn seminar recordings; Videos #4 and #6–#11 are modern Rohn-inspired compilations whose core principles align with his documented philosophy.
+> *Source transparency:* Videos #1, #2, #3, and #5 are authentic original Jim Rohn seminar recordings; Videos #4 and #6–#12 are modern Rohn-inspired compilations whose core principles align with his documented philosophy.
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. High-Impact Rohn-Aligned Doctrines (Compilations #4, #6–#11)
+## 2. High-Impact Rohn-Aligned Doctrines (Compilations #4, #6–#12)
 
 ### E. *Small Steps Every Day* (`s3x5yQ_UJhI`)
 - **Ordinary Days Decide Your Destiny:** People don't lose years from one disaster — they lose them across hundreds of ordinary days of choosing "later."
@@ -77,6 +77,17 @@
 - **Reject Instant Pleasures:** Scrolling, snacking, and avoiding pressure trade what you truly want for what is easy to reach — leaving guilt and weakness.
 - **Progress Over Perfection:** Real confidence is forged by *showing up*, not always winning. *"You are not your excuses; you are your effort, your choices, your discipline."*
 
+### L. *Five Simple Steps to Move from Average to Fortune* (`i3fVKiC63yo`)
+- **The Five Steps:** Get serious, get smart, get going, get excited, get away. Skipping one step holds back the other four.
+- **Get Serious About Two Things:** Your goals (designing the next five to ten years) and your personal development (becoming the kind of person you want to be). Ten years from now you will surely arrive; the only question is where, and as whom.
+- **Get Smart:** *"Learning is the beginning of wealth."* Motivation without education produces a motivated fool. Hearing a tape once is no sign you have got it — listen again until it changes what you do.
+- **Set the Sail, Not the Wind:** *"The same wind blows on us all."* Philosophy is the set of the sail. *"Don't wish it was easier, wish you were better. Don't wish for less problems, wish for more skills."*
+- **Get Going:** Unapplied learning is a pile of building materials with no building. Design your days, weeks, and months so the right action produces the right return.
+- **Clear Up Neglect:** Should-could-don't is the wrong track. Straighten out your own garage before you try to straighten out the corporation, because *"everything affects everything else."*
+- **Get Excited:** On any day you choose, you can change your life. Deep excitement stirs commitment and courage; surface hype fades by noon.
+- **Get Away:** Be alone, reflect, and learn to live well as well as earn well. Balance is what makes the enterprise work when you return to it.
+- *Note: AI-narrated composition in Rohn's style, not an original recording.*
+
 ---
 
 ## 3. Mentor Trigger Map (When to Deploy Each Doctrine)
@@ -90,3 +101,5 @@
 | Procrastinating on one scary task | **Attack the Hesitation Step** + **Become Dependable to Yourself** |
 | Guilt about investing time in self-growth | **Self-Development, Not Self-Sacrifice** (*"I'll take care of me for you..."*) |
 | Evening audit / end-of-day reflection | **Evening Capability Question** + **Write Lessons Before Emotion Rewrites Memory** |
+| Learning a lot but not earning from it | **Unapplied Learning Is a Pile of Materials** + **Get Going** |
+| Overwhelmed by big goals, avoiding small duties | **Clear Up Neglect** + **Everything Affects Everything Else** |
