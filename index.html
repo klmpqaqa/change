@@ -976,7 +976,7 @@
           <div class="small" style="margin:8px 0;line-height:1.7;">
             1. On any device open <b>github.com/settings/tokens/new</b> and name it "change-backup".<br>
             2. Tick only the <b>gist</b> scope. Generate it and copy the token (it starts with ghp_ or github_pat_).<br>
-            3. Paste it below and press Connect. A secret gist called change-backup.json is created, then updated automatically after that.
+            3. Paste it below and press Connect. A secret gist called change-backup.json is created, then updated automatically after that.<br><br><b>On a new or wiped phone:</b> open the app, create a fresh token the same way, paste it here and press Restore From Cloud — it finds your gist and restores everything. You never need to keep the old token.
           </div>
           <div class="row" style="flex-wrap:nowrap;">
             <input type="password" id="bk-token" placeholder="Paste GitHub token (gist scope only)" autocomplete="off">
@@ -3045,10 +3045,12 @@ ${notes}`;
     const last = lastOffDeviceAt();
     const age = daysSince(last);
     const when = last ? new Date(last).toLocaleString() : 'never';
-    if (c.token && c.gistId) {
+    if (c.token && c.gistId && c.lastBackupAt) {
       el.innerHTML = `<b style="color:var(--accent);">Auto-backup ON</b> · Last cloud copy: ${when}${age !== null && age >= 1 ? ` (${age}d ago)` : ''}${c.lastError ? `<br><span style="color:var(--danger);">Last error: ${c.lastError}</span>` : ''}`;
+    } else if (c.token && c.gistId) {
+      el.innerHTML = `<b style="color:var(--accent);">Existing backup found</b> · Press Restore From Cloud to bring it back to this device, or Back Up Now to replace it with what is here.${c.lastError ? `<br><span style="color:var(--danger);">Last error: ${c.lastError}</span>` : ''}`;
     } else if (c.token) {
-      el.innerHTML = `<b style="color:var(--accent);">Token saved</b> · No gist yet — press Back Up Now to create it.${c.lastError ? `<br><span style="color:var(--danger);">Last error: ${c.lastError}</span>` : ''}`;
+      el.innerHTML = `<b style="color:var(--accent);">Token saved</b> · No backup on GitHub yet — press Back Up Now to create it.${c.lastError ? `<br><span style="color:var(--danger);">Last error: ${c.lastError}</span>` : ''}`;
     } else if (last) {
       el.innerHTML = `<b>Manual backups only</b> · Last off-device copy: ${when}${age !== null ? ` (${age}d ago)` : ''}. Turn on auto-backup below so this stops depending on memory.`;
     } else {
@@ -3094,11 +3096,26 @@ ${notes}`;
       return false;
     }
   }
+  async function findBackupGist(c) {
+    const res = await fetch('https://api.github.com/gists?per_page=100', { headers: ghHeaders(c) });
+    if (!res.ok) throw new Error(`GitHub error ${res.status}`);
+    const list = await res.json();
+    if (!Array.isArray(list)) return null;
+    const hit = list.find(g => g && g.files && (g.files['change-backup.json'] || (g.description || '').indexOf('daily mentor backup') !== -1));
+    return hit ? hit.id : null;
+  }
   async function cloudRestore() {
     const c = backupCfg();
-    if (!c.token || !c.gistId) { showToast('Connect cloud backup first — see the steps above.'); return; }
+    if (!c.token) { showToast('Paste your GitHub token above first, then press Restore From Cloud.'); return; }
     try {
-      const res = await fetch(`https://api.github.com/gists/${c.gistId}`, { headers: ghHeaders(c) });
+      let gistId = c.gistId;
+      if (!gistId) {
+        showToast('Looking for your backup gist…');
+        gistId = await findBackupGist(c);
+        if (!gistId) throw new Error('No backup gist found on this GitHub account');
+        saveBackupCfg({ gistId });
+      }
+      const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers: ghHeaders(c) });
       if (!res.ok) throw new Error(`GitHub error ${res.status}`);
       const j = await res.json();
       const files = j.files || {};
@@ -3109,7 +3126,8 @@ ${notes}`;
       if (!incoming || typeof incoming !== 'object' || !incoming.startDate) throw new Error('Unrecognised backup format');
       snapshotBeforeRestore();
       state = mergeState(incoming);
-      saveState(); initUI(); renderBackupStatus();
+      saveBackupCfg({ gistId, lastBackupAt: Date.now(), lastError: '' });
+      saveState(); initUI(); renderBackupStatus(); renderBackupBanner();
       showToast('Restored from cloud. Undo is available in Data Safety.');
     } catch (err) { showToast(`Restore failed: ${String((err && err.message) || err)}`); }
   }
@@ -3130,7 +3148,7 @@ ${notes}`;
     autoBackupTimer = setTimeout(() => {
       autoBackupTimer = null;
       const c = backupCfg();
-      if (!c.token) return;
+      if (!c.token || !c.gistId || !c.lastBackupAt) return;
       if (Date.now() - Number(c.lastBackupAt || 0) < 6 * 60 * 1000) return;
       cloudBackup(true);
     }, 10000);
@@ -3155,7 +3173,16 @@ ${notes}`;
     if (!/^[A-Za-z0-9_]{20,}$/.test(t)) { showToast('Paste a valid GitHub token.'); return; }
     saveBackupCfg({ token: t, lastError: '' });
     document.getElementById('bk-token').value = '';
-    showToast('Token saved — testing the connection…');
+    showToast('Token saved — checking GitHub…');
+    let existing = null;
+    try { existing = await findBackupGist(backupCfg()); }
+    catch (err) { saveBackupCfg({ lastError: String((err && err.message) || err) }); renderBackupStatus(); showToast('Could not reach GitHub — check the token.'); return; }
+    if (existing) {
+      saveBackupCfg({ gistId: existing, lastError: '' });
+      renderBackupStatus(); renderBackupBanner();
+      showToast('Existing backup found. Press Restore From Cloud to use it, or Back Up Now to replace it.');
+      return;
+    }
     await cloudBackup(false);
   });
   document.getElementById('bk-restore-btn').addEventListener('click', cloudRestore);
@@ -3496,7 +3523,7 @@ ${notes}`;
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden') return;
     const c = backupCfg();
-    if (!c.token) return;
+    if (!c.token || !c.gistId || !c.lastBackupAt) return;
     if (Date.now() - Number(c.lastBackupAt || 0) < 6 * 60 * 1000) return;
     cloudBackup(true);
   });
